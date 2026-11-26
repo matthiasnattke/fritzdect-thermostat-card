@@ -35,7 +35,7 @@ A radiator thermostat as a big dial – made for **AVM FRITZ!DECT** thermostats 
 
 ### 2. Manual installation
 
-1. Download `fritzdect-thermostat-card.js` from the latest [release](https://github.com/matthiasnattke/fritzdect-thermostat-card/releases/latest).
+1. Download [`fritzdect-thermostat-card.js`](https://github.com/matthiasnattke/fritzdect-thermostat-card/raw/main/fritzdect-thermostat-card.js).
 2. Copy it to `<config>/www/`.
 3. **Settings > Dashboards** → ⋮ → **Resources** → add `/local/fritzdect-thermostat-card.js` as *JavaScript module*.
 4. Reload the browser.

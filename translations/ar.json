@@ -3,6 +3,8 @@
   "Title": "العنوان",
   "More thermostats in this room": "منظمات حرارة أخرى في هذه الغرفة",
   "Battery warning below": "تحذير البطارية تحت",
+  "Room temperature": "درجة حرارة الغرفة",
+  "Own room sensor for the history": "مستشعر غرفة خاص للسجل",
   "Entity ID prefix": "بداية معرّف الكيان",
   "Only if the extra sensors are named differently from the thermostat": "فقط إذا كان اسم المستشعرات الإضافية مختلفًا عن منظم الحرارة",
   "Choose entities yourself": "اختيار الكيانات يدويًا",
@@ -24,8 +26,12 @@
   "Eco": "اقتصادي",
   "Window open – heating paused": "النافذة مفتوحة – التدفئة متوقفة مؤقتًا",
   "Heating schedule": "جدول التدفئة",
-  "Last 24 hours": "آخر 24 ساعة",
-  "Room temperature": "درجة حرارة الغرفة",
+  "Heating": "تدفئة",
+  "Loading …": "جارٍ التحميل …",
+  "No data in this period": "لا توجد بيانات في هذه الفترة",
+  "Enlarge the chart": "تكبير الرسم البياني",
+  "Close": "إغلاق",
+  "Tap the curve to read values": "انقر على المنحنى لقراءة القيم",
   "colder": "أبرد",
   "warmer": "أدفأ"
 }

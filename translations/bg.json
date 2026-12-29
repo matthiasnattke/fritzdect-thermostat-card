@@ -3,6 +3,8 @@
   "Title": "Заглавие",
   "More thermostats in this room": "Още термостати в тази стая",
   "Battery warning below": "Предупреждение за батерия под",
+  "Room temperature": "Стайна температура",
+  "Own room sensor for the history": "Собствен стаен сензор за историята",
   "Entity ID prefix": "Начало на ID на обекта",
   "Only if the extra sensors are named differently from the thermostat": "Само ако допълнителните сензори се казват различно от термостата",
   "Choose entities yourself": "Самостоятелен избор на обекти",
@@ -24,8 +26,12 @@
   "Eco": "Еко",
   "Window open – heating paused": "Отворен прозорец – отоплението е на пауза",
   "Heating schedule": "График на отоплението",
-  "Last 24 hours": "Последните 24 часа",
-  "Room temperature": "Стайна температура",
+  "Heating": "Отопление",
+  "Loading …": "Зареждане …",
+  "No data in this period": "Няма данни за този период",
+  "Enlarge the chart": "Увеличаване на графиката",
+  "Close": "Затваряне",
+  "Tap the curve to read values": "Докоснете кривата, за да прочетете стойности",
   "colder": "по-студено",
   "warmer": "по-топло"
 }

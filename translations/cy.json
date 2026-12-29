@@ -3,6 +3,8 @@
   "Title": "Teitl",
   "More thermostats in this room": "Rhagor o thermostatau yn yr ystafell hon",
   "Battery warning below": "Rhybudd batri islaw",
+  "Room temperature": "Tymheredd yr ystafell",
+  "Own room sensor for the history": "Synhwyrydd ystafell ei hun ar gyfer yr hanes",
   "Entity ID prefix": "Dechrau ID yr endid",
   "Only if the extra sensors are named differently from the thermostat": "Dim ond os oes gan y synwyryddion ychwanegol enw gwahanol i'r thermostat",
   "Choose entities yourself": "Dewis endidau eich hun",
@@ -24,8 +26,12 @@
   "Eco": "Eco",
   "Window open – heating paused": "Ffenestr ar agor – gwres wedi'i oedi",
   "Heating schedule": "Amserlen wresogi",
-  "Last 24 hours": "24 awr ddiwethaf",
-  "Room temperature": "Tymheredd yr ystafell",
+  "Heating": "Gwresogi",
+  "Loading …": "Yn llwytho …",
+  "No data in this period": "Dim data yn y cyfnod hwn",
+  "Enlarge the chart": "Ehangu'r siart",
+  "Close": "Cau",
+  "Tap the curve to read values": "Tapiwch y gromlin i ddarllen gwerthoedd",
   "colder": "oerach",
   "warmer": "cynhesach"
 }

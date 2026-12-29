@@ -3,6 +3,8 @@
   "Title": "Pavadinimo eilutė",
   "More thermostats in this room": "Daugiau termostatų šiame kambaryje",
   "Battery warning below": "Baterijos įspėjimas žemiau",
+  "Room temperature": "Kambario temperatūra",
+  "Own room sensor for the history": "Atskiras kambario jutiklis istorijai",
   "Entity ID prefix": "Objekto ID pradžia",
   "Only if the extra sensors are named differently from the thermostat": "Tik jei papildomi jutikliai vadinasi kitaip nei termostatas",
   "Choose entities yourself": "Pasirinkti objektus patiems",
@@ -24,8 +26,12 @@
   "Eco": "Taupiai",
   "Window open – heating paused": "Langas atidarytas – šildymas pristabdytas",
   "Heating schedule": "Šildymo grafikas",
-  "Last 24 hours": "Paskutinės 24 valandos",
-  "Room temperature": "Kambario temperatūra",
+  "Heating": "Šildo",
+  "Loading …": "Įkeliama …",
+  "No data in this period": "Šiuo laikotarpiu duomenų nėra",
+  "Enlarge the chart": "Padidinti diagramą",
+  "Close": "Uždaryti",
+  "Tap the curve to read values": "Palieskite kreivę reikšmėms pamatyti",
   "colder": "vėsiau",
   "warmer": "šilčiau"
 }

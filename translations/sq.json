@@ -3,6 +3,8 @@
   "Title": "Titulli",
   "More thermostats in this room": "Termostatë të tjerë në këtë dhomë",
   "Battery warning below": "Paralajmërim baterie nën",
+  "Room temperature": "Temperatura e dhomës",
+  "Own room sensor for the history": "Sensor i veçantë i dhomës për historikun",
   "Entity ID prefix": "Fillimi i ID-së së entitetit",
   "Only if the extra sensors are named differently from the thermostat": "Vetëm nëse sensorët shtesë kanë emër tjetër nga termostati",
   "Choose entities yourself": "Zgjidhni vetë entitetet",
@@ -24,8 +26,12 @@
   "Eco": "Ekonomi",
   "Window open – heating paused": "Dritarja e hapur – ngrohja në pauzë",
   "Heating schedule": "Orari i ngrohjes",
-  "Last 24 hours": "24 orët e fundit",
-  "Room temperature": "Temperatura e dhomës",
+  "Heating": "Ngroh",
+  "Loading …": "Po ngarkohet …",
+  "No data in this period": "Nuk ka të dhëna në këtë periudhë",
+  "Enlarge the chart": "Zmadho grafikun",
+  "Close": "Mbyll",
+  "Tap the curve to read values": "Prek kurbën për të lexuar vlerat",
   "colder": "më ftohtë",
   "warmer": "më ngrohtë"
 }

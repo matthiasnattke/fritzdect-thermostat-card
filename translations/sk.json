@@ -3,6 +3,8 @@
   "Title": "Nadpis",
   "More thermostats in this room": "Ďalšie termostaty v tejto miestnosti",
   "Battery warning below": "Varovanie batérie pod",
+  "Room temperature": "Teplota v miestnosti",
+  "Own room sensor for the history": "Vlastný izbový senzor pre históriu",
   "Entity ID prefix": "Začiatok ID entity",
   "Only if the extra sensors are named differently from the thermostat": "Iba ak sa ďalšie senzory volajú inak ako termostat",
   "Choose entities yourself": "Vybrať entity ručne",
@@ -24,8 +26,12 @@
   "Eco": "Eko",
   "Window open – heating paused": "Okno otvorené – kúrenie pozastavené",
   "Heating schedule": "Plán vykurovania",
-  "Last 24 hours": "Posledných 24 hodín",
-  "Room temperature": "Teplota v miestnosti",
+  "Heating": "Kúri",
+  "Loading …": "Načítava sa …",
+  "No data in this period": "V tomto období nie sú žiadne údaje",
+  "Enlarge the chart": "Zväčšiť graf",
+  "Close": "Zavrieť",
+  "Tap the curve to read values": "Ťuknutím na krivku odčítate hodnoty",
   "colder": "chladnejšie",
   "warmer": "teplejšie"
 }

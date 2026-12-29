@@ -3,6 +3,8 @@
   "Title": "Titolo",
   "More thermostats in this room": "Altri termostati in questa stanza",
   "Battery warning below": "Avviso batteria sotto",
+  "Room temperature": "Temperatura ambiente",
+  "Own room sensor for the history": "Sensore proprio della stanza per lo storico",
   "Entity ID prefix": "Prefisso dell’ID entità",
   "Only if the extra sensors are named differently from the thermostat": "Solo se i sensori aggiuntivi hanno un nome diverso dal termostato",
   "Choose entities yourself": "Scegli le entità manualmente",
@@ -24,8 +26,12 @@
   "Eco": "Eco",
   "Window open – heating paused": "Finestra aperta – riscaldamento in pausa",
   "Heating schedule": "Programma di riscaldamento",
-  "Last 24 hours": "Ultime 24 ore",
-  "Room temperature": "Temperatura ambiente",
+  "Heating": "Riscalda",
+  "Loading …": "Caricamento …",
+  "No data in this period": "Nessun dato in questo periodo",
+  "Enlarge the chart": "Ingrandisci il grafico",
+  "Close": "Chiudi",
+  "Tap the curve to read values": "Tocca la curva per leggere i valori",
   "colder": "più freddo",
   "warmer": "più caldo"
 }

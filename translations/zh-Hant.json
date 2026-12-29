@@ -3,6 +3,8 @@
   "Title": "標題",
   "More thermostats in this room": "此房間的其他溫控器",
   "Battery warning below": "電量低於此值時警告",
+  "Room temperature": "室溫",
+  "Own room sensor for the history": "用於歷史記錄的房間獨立感測器",
   "Entity ID prefix": "實體 ID 前綴",
   "Only if the extra sensors are named differently from the thermostat": "僅當附加感測器的名稱與溫控器不同時",
   "Choose entities yourself": "自行選擇實體",
@@ -24,8 +26,12 @@
   "Eco": "節能",
   "Window open – heating paused": "窗戶已開啟 – 暖氣已暫停",
   "Heating schedule": "暖氣時間表",
-  "Last 24 hours": "過去 24 小時",
-  "Room temperature": "室溫",
+  "Heating": "加熱中",
+  "Loading …": "正在載入 …",
+  "No data in this period": "此時段沒有資料",
+  "Enlarge the chart": "放大圖表",
+  "Close": "關閉",
+  "Tap the curve to read values": "點按曲線讀取數值",
   "colder": "更冷",
   "warmer": "更暖"
 }

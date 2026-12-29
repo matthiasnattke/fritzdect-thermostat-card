@@ -3,6 +3,8 @@
   "Title": "عنوان",
   "More thermostats in this room": "اس کمرے کے مزید تھرموسٹیٹ",
   "Battery warning below": "اس سے کم پر بیٹری کی تنبیہ",
+  "Room temperature": "کمرے کا درجہ حرارت",
+  "Own room sensor for the history": "تاریخچے کے لیے کمرے کا اپنا سینسر",
   "Entity ID prefix": "اینٹٹی ID کا آغاز",
   "Only if the extra sensors are named differently from the thermostat": "صرف تب جب اضافی سینسروں کا نام تھرموسٹیٹ سے مختلف ہو",
   "Choose entities yourself": "اینٹٹیاں خود چنیں",
@@ -24,8 +26,12 @@
   "Eco": "بچت",
   "Window open – heating paused": "کھڑکی کھلی – حرارت رکی ہوئی",
   "Heating schedule": "حرارت کا شیڈول",
-  "Last 24 hours": "پچھلے 24 گھنٹے",
-  "Room temperature": "کمرے کا درجہ حرارت",
+  "Heating": "گرم کر رہا ہے",
+  "Loading …": "لوڈ ہو رہا ہے …",
+  "No data in this period": "اس مدت کا ڈیٹا نہیں",
+  "Enlarge the chart": "چارٹ بڑا کریں",
+  "Close": "بند کریں",
+  "Tap the curve to read values": "قدریں پڑھنے کے لیے لکیر پر ٹیپ کریں",
   "colder": "ٹھنڈا",
   "warmer": "گرم"
 }

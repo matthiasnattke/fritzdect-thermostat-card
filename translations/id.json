@@ -3,6 +3,8 @@
   "Title": "Judul",
   "More thermostats in this room": "Termostat lain di ruangan ini",
   "Battery warning below": "Peringatan baterai di bawah",
+  "Room temperature": "Suhu ruangan",
+  "Own room sensor for the history": "Sensor ruangan sendiri untuk riwayat",
   "Entity ID prefix": "Awalan ID entitas",
   "Only if the extra sensors are named differently from the thermostat": "Hanya jika nama sensor tambahan berbeda dari termostat",
   "Choose entities yourself": "Pilih entitas sendiri",
@@ -24,8 +26,12 @@
   "Eco": "Hemat",
   "Window open – heating paused": "Jendela terbuka – pemanas dijeda",
   "Heating schedule": "Jadwal pemanas",
-  "Last 24 hours": "24 jam terakhir",
-  "Room temperature": "Suhu ruangan",
+  "Heating": "Memanaskan",
+  "Loading …": "Memuat …",
+  "No data in this period": "Tidak ada data dalam rentang ini",
+  "Enlarge the chart": "Perbesar grafik",
+  "Close": "Tutup",
+  "Tap the curve to read values": "Ketuk kurva untuk membaca nilai",
   "colder": "lebih dingin",
   "warmer": "lebih hangat"
 }

@@ -3,6 +3,8 @@
   "Title": "Titel",
   "More thermostats in this room": "Mear termostaten yn dizze keamer",
   "Battery warning below": "Batterijwarskôging ûnder",
+  "Room temperature": "Keamertemperatuer",
+  "Own room sensor for the history": "Eigen keamersensor foar it ferrin",
   "Entity ID prefix": "Begjin fan de entiteits-ID",
   "Only if the extra sensors are named differently from the thermostat": "Allinnich as de ekstra sensoren oars hjitte as de termostaat",
   "Choose entities yourself": "Sels entiteiten kieze",
@@ -24,8 +26,12 @@
   "Eco": "Eko",
   "Window open – heating paused": "Rút iepen – ferwaarming skoft",
   "Heating schedule": "Ferwaarmingsskema",
-  "Last 24 hours": "Lêste 24 oeren",
-  "Room temperature": "Keamertemperatuer",
+  "Heating": "Ferwaarmet",
+  "Loading …": "Oan it laden …",
+  "No data in this period": "Gjin gegevens yn dizze perioade",
+  "Enlarge the chart": "Grafyk fergrutsje",
+  "Close": "Slute",
+  "Tap the curve to read values": "Tik op de kromme om wearden ôf te lêzen",
   "colder": "kâlder",
   "warmer": "waarmer"
 }

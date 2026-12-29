@@ -3,6 +3,8 @@
   "Title": "Titolo",
   "More thermostats in this room": "Pliaj termostatoj en ĉi tiu ĉambro",
   "Battery warning below": "Baterio-averto sub",
+  "Room temperature": "Ĉambra temperaturo",
+  "Own room sensor for the history": "Propra ĉambra sensilo por la historio",
   "Entity ID prefix": "Komenco de la identigilo",
   "Only if the extra sensors are named differently from the thermostat": "Nur se la aldonaj sensiloj nomiĝas alie ol la termostato",
   "Choose entities yourself": "Elekti entojn mem",
@@ -24,8 +26,12 @@
   "Eco": "Ekonomia",
   "Window open – heating paused": "Fenestro malfermita – hejtado paŭzas",
   "Heating schedule": "Hejthoraro",
-  "Last 24 hours": "Lastaj 24 horoj",
-  "Room temperature": "Ĉambra temperaturo",
+  "Heating": "Hejtas",
+  "Loading …": "Ŝargante …",
+  "No data in this period": "Neniuj datumoj en ĉi tiu periodo",
+  "Enlarge the chart": "Pligrandigi la diagramon",
+  "Close": "Fermi",
+  "Tap the curve to read values": "Tuŝu la kurbon por legi valorojn",
   "colder": "pli malvarme",
   "warmer": "pli varme"
 }

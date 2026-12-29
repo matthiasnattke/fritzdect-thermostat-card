@@ -3,6 +3,8 @@
   "Title": "Teideal",
   "More thermostats in this room": "Tuilleadh teirmeastat sa seomra seo",
   "Battery warning below": "Rabhadh ceallraí faoi bhun",
+  "Room temperature": "Teocht an tseomra",
+  "Own room sensor for the history": "Braiteoir seomra ar leith don stair",
   "Entity ID prefix": "Tús aitheantas an aonáin",
   "Only if the extra sensors are named differently from the thermostat": "Ach amháin má tá ainm eile ar na braiteoirí breise seachas an teirmeastat",
   "Choose entities yourself": "Roghnaigh aonáin tú féin",
@@ -24,8 +26,12 @@
   "Eco": "Éiceo",
   "Window open – heating paused": "Fuinneog oscailte – téamh ar sos",
   "Heating schedule": "Sceideal téimh",
-  "Last 24 hours": "24 uair an chloig seo caite",
-  "Room temperature": "Teocht an tseomra",
+  "Heating": "Ag téamh",
+  "Loading …": "Á lódáil …",
+  "No data in this period": "Gan sonraí sa tréimhse seo",
+  "Enlarge the chart": "Méadaigh an chairt",
+  "Close": "Dún",
+  "Tap the curve to read values": "Tapáil an cuar chun luachanna a léamh",
   "colder": "níos fuaire",
   "warmer": "níos teo"
 }

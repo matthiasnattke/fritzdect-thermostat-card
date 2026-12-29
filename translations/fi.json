@@ -3,6 +3,8 @@
   "Title": "Otsikko",
   "More thermostats in this room": "Lisää termostaatteja tässä huoneessa",
   "Battery warning below": "Akkuvaroitus alle",
+  "Room temperature": "Huonelämpötila",
+  "Own room sensor for the history": "Oma huoneanturi historiaa varten",
   "Entity ID prefix": "Entiteettitunnuksen alku",
   "Only if the extra sensors are named differently from the thermostat": "Vain jos lisäantureiden nimi poikkeaa termostaatista",
   "Choose entities yourself": "Valitse entiteetit itse",
@@ -24,8 +26,12 @@
   "Eco": "Säästö",
   "Window open – heating paused": "Ikkuna auki – lämmitys tauolla",
   "Heating schedule": "Lämmitysaikataulu",
-  "Last 24 hours": "Viimeiset 24 tuntia",
-  "Room temperature": "Huonelämpötila",
+  "Heating": "Lämmittää",
+  "Loading …": "Ladataan …",
+  "No data in this period": "Ei tietoja tältä ajanjaksolta",
+  "Enlarge the chart": "Suurenna kaavio",
+  "Close": "Sulje",
+  "Tap the curve to read values": "Lue arvoja napauttamalla käyrää",
   "colder": "kylmempi",
   "warmer": "lämpimämpi"
 }

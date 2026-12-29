@@ -3,6 +3,8 @@
   "Title": "Títol",
   "More thermostats in this room": "Més termòstats en aquesta habitació",
   "Battery warning below": "Avís de bateria per sota de",
+  "Room temperature": "Temperatura de l'habitació",
+  "Own room sensor for the history": "Sensor propi de l'habitació per a l'historial",
   "Entity ID prefix": "Inici de l'ID de l'entitat",
   "Only if the extra sensors are named differently from the thermostat": "Només si els sensors addicionals tenen un nom diferent del termòstat",
   "Choose entities yourself": "Tria les entitats manualment",
@@ -24,8 +26,12 @@
   "Eco": "Eco",
   "Window open – heating paused": "Finestra oberta – calefacció en pausa",
   "Heating schedule": "Horari de calefacció",
-  "Last 24 hours": "Últimes 24 hores",
-  "Room temperature": "Temperatura de l'habitació",
+  "Heating": "Escalfant",
+  "Loading …": "S'està carregant …",
+  "No data in this period": "Sense dades en aquest període",
+  "Enlarge the chart": "Amplia el gràfic",
+  "Close": "Tanca",
+  "Tap the curve to read values": "Toca la corba per llegir els valors",
   "colder": "més fred",
   "warmer": "més càlid"
 }

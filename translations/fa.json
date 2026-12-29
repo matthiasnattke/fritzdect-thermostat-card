@@ -3,6 +3,8 @@
   "Title": "عنوان",
   "More thermostats in this room": "ترموستات‌های دیگر این اتاق",
   "Battery warning below": "هشدار باتری زیر",
+  "Room temperature": "دمای اتاق",
+  "Own room sensor for the history": "حسگر جداگانه اتاق برای تاریخچه",
   "Entity ID prefix": "آغاز شناسه موجودیت",
   "Only if the extra sensors are named differently from the thermostat": "فقط اگر نام حسگرهای افزوده با ترموستات فرق دارد",
   "Choose entities yourself": "انتخاب دستی موجودیت‌ها",
@@ -24,8 +26,12 @@
   "Eco": "صرفه‌جویی",
   "Window open – heating paused": "پنجره باز – گرمایش متوقف است",
   "Heating schedule": "برنامه گرمایش",
-  "Last 24 hours": "۲۴ ساعت گذشته",
-  "Room temperature": "دمای اتاق",
+  "Heating": "در حال گرمایش",
+  "Loading …": "در حال بارگذاری …",
+  "No data in this period": "در این بازه داده‌ای نیست",
+  "Enlarge the chart": "بزرگ کردن نمودار",
+  "Close": "بستن",
+  "Tap the curve to read values": "برای خواندن مقدارها منحنی را لمس کنید",
   "colder": "سردتر",
   "warmer": "گرم‌تر"
 }

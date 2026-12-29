@@ -3,6 +3,8 @@
   "Title": "Վերնագիր",
   "More thermostats in this room": "Այս սենյակի այլ ջերմակարգավորիչներ",
   "Battery warning below": "Մարտկոցի զգուշացում, եթե ցածր է",
+  "Room temperature": "Սենյակի ջերմաստիճան",
+  "Own room sensor for the history": "Սենյակի առանձին սենսոր պատմության համար",
   "Entity ID prefix": "Օբյեկտի ID-ի սկիզբ",
   "Only if the extra sensors are named differently from the thermostat": "Միայն եթե լրացուցիչ տվիչների անունը տարբերվում է ջերմակարգավորիչից",
   "Choose entities yourself": "Ընտրել օբյեկտները ինքնուրույն",
@@ -24,8 +26,12 @@
   "Eco": "Խնայող",
   "Window open – heating paused": "Պատուհանը բաց է – ջեռուցումը դադարեցված է",
   "Heating schedule": "Ջեռուցման գրաֆիկ",
-  "Last 24 hours": "Վերջին 24 ժամը",
-  "Room temperature": "Սենյակի ջերմաստիճան",
+  "Heating": "Տաքացնում է",
+  "Loading …": "Բեռնվում է …",
+  "No data in this period": "Այս ժամանակահատվածում տվյալներ չկան",
+  "Enlarge the chart": "Մեծացնել գրաֆիկը",
+  "Close": "Փակել",
+  "Tap the curve to read values": "Հպեք կորին՝ արժեքները կարդալու համար",
   "colder": "ավելի ցուրտ",
   "warmer": "ավելի տաք"
 }

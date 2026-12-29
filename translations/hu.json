@@ -3,6 +3,8 @@
   "Title": "Cím",
   "More thermostats in this room": "További termosztátok ebben a helyiségben",
   "Battery warning below": "Elemfigyelmeztetés ez alatt",
+  "Room temperature": "Szobahőmérséklet",
+  "Own room sensor for the history": "Saját szobai érzékelő az előzményekhez",
   "Entity ID prefix": "Az entitásazonosító eleje",
   "Only if the extra sensors are named differently from the thermostat": "Csak ha a további érzékelők neve eltér a termosztátétól",
   "Choose entities yourself": "Entitások kézi kiválasztása",
@@ -24,8 +26,12 @@
   "Eco": "Takarékos",
   "Window open – heating paused": "Nyitott ablak – a fűtés szünetel",
   "Heating schedule": "Fűtési ütemterv",
-  "Last 24 hours": "Utolsó 24 óra",
-  "Room temperature": "Szobahőmérséklet",
+  "Heating": "Fűt",
+  "Loading …": "Betöltés …",
+  "No data in this period": "Nincs adat ebben az időszakban",
+  "Enlarge the chart": "Diagram nagyítása",
+  "Close": "Bezárás",
+  "Tap the curve to read values": "Koppints a görbére az értékek leolvasásához",
   "colder": "hidegebb",
   "warmer": "melegebb"
 }

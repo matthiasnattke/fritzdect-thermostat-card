@@ -3,6 +3,8 @@
   "Title": "Заголовок",
   "More thermostats in this room": "Другие термостаты в этой комнате",
   "Battery warning below": "Предупреждение о батарее ниже",
+  "Room temperature": "Температура в комнате",
+  "Own room sensor for the history": "Отдельный датчик в комнате для истории",
   "Entity ID prefix": "Начало ID объекта",
   "Only if the extra sensors are named differently from the thermostat": "Только если дополнительные датчики называются иначе, чем термостат",
   "Choose entities yourself": "Выбрать объекты вручную",
@@ -24,8 +26,12 @@
   "Eco": "Эко",
   "Window open – heating paused": "Окно открыто – отопление на паузе",
   "Heating schedule": "График отопления",
-  "Last 24 hours": "Последние 24 часа",
-  "Room temperature": "Температура в комнате",
+  "Heating": "Нагрев",
+  "Loading …": "Загрузка …",
+  "No data in this period": "Нет данных за этот период",
+  "Enlarge the chart": "Увеличить график",
+  "Close": "Закрыть",
+  "Tap the curve to read values": "Коснитесь кривой, чтобы увидеть значения",
   "colder": "холоднее",
   "warmer": "теплее"
 }

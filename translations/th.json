@@ -3,6 +3,8 @@
   "Title": "หัวเรื่อง",
   "More thermostats in this room": "เทอร์โมสตัทอื่นในห้องนี้",
   "Battery warning below": "เตือนแบตเตอรี่เมื่อต่ำกว่า",
+  "Room temperature": "อุณหภูมิห้อง",
+  "Own room sensor for the history": "เซ็นเซอร์ของห้องสำหรับประวัติ",
   "Entity ID prefix": "ส่วนต้นของรหัสเอนทิตี",
   "Only if the extra sensors are named differently from the thermostat": "เฉพาะเมื่อเซ็นเซอร์เพิ่มเติมมีชื่อต่างจากเทอร์โมสตัท",
   "Choose entities yourself": "เลือกเอนทิตีเอง",
@@ -24,8 +26,12 @@
   "Eco": "ประหยัด",
   "Window open – heating paused": "หน้าต่างเปิดอยู่ – หยุดทำความร้อนชั่วคราว",
   "Heating schedule": "ตารางทำความร้อน",
-  "Last 24 hours": "24 ชั่วโมงล่าสุด",
-  "Room temperature": "อุณหภูมิห้อง",
+  "Heating": "กำลังทำความร้อน",
+  "Loading …": "กำลังโหลด …",
+  "No data in this period": "ไม่มีข้อมูลในช่วงนี้",
+  "Enlarge the chart": "ขยายกราฟ",
+  "Close": "ปิด",
+  "Tap the curve to read values": "แตะเส้นกราฟเพื่ออ่านค่า",
   "colder": "เย็นลง",
   "warmer": "อุ่นขึ้น"
 }

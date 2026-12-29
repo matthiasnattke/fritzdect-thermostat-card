@@ -3,6 +3,8 @@
   "Title": "Наслов",
   "More thermostats in this room": "Још термостата у овој соби",
   "Battery warning below": "Упозорење за батерију испод",
+  "Room temperature": "Собна температура",
+  "Own room sensor for the history": "Сопствени собни сензор за историју",
   "Entity ID prefix": "Почетак ID-а ентитета",
   "Only if the extra sensors are named differently from the thermostat": "Само ако се додатни сензори зову другачије од термостата",
   "Choose entities yourself": "Сами изаберите ентитете",
@@ -24,8 +26,12 @@
   "Eco": "Еко",
   "Window open – heating paused": "Прозор отворен – грејање паузирано",
   "Heating schedule": "Распоред грејања",
-  "Last 24 hours": "Последња 24 сата",
-  "Room temperature": "Собна температура",
+  "Heating": "Греје",
+  "Loading …": "Учитавање …",
+  "No data in this period": "Нема података у овом периоду",
+  "Enlarge the chart": "Увећај графикон",
+  "Close": "Затвори",
+  "Tap the curve to read values": "Додирните криву за очитавање вредности",
   "colder": "хладније",
   "warmer": "топлије"
 }

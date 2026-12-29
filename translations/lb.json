@@ -3,6 +3,8 @@
   "Title": "Titel",
   "More thermostats in this room": "Weider Thermostaten an dësem Raum",
   "Battery warning below": "Batteriewarnung ënner",
+  "Room temperature": "Raumtemperatur",
+  "Own room sensor for the history": "Eegene Raumsensor fir de Verlaf",
   "Entity ID prefix": "Ufank vun der Entitéits-ID",
   "Only if the extra sensors are named differently from the thermostat": "Nëmme wann déi zousätzlech Sensoren anescht heesche wéi den Thermostat",
   "Choose entities yourself": "Entitéite selwer wielen",
@@ -24,8 +26,12 @@
   "Eco": "Spueren",
   "Window open – heating paused": "Fënster op – Heizung a Paus",
   "Heating schedule": "Heizplang",
-  "Last 24 hours": "Lescht 24 Stonnen",
-  "Room temperature": "Raumtemperatur",
+  "Heating": "Hëtzt",
+  "Loading …": "Gëtt gelueden …",
+  "No data in this period": "Keng Donnéeën an dësem Zäitraum",
+  "Enlarge the chart": "Diagramm vergréisseren",
+  "Close": "Zoumaachen",
+  "Tap the curve to read values": "Op d'Kurv tippen, fir Wäerter ofzeliesen",
   "colder": "méi kal",
   "warmer": "méi waarm"
 }

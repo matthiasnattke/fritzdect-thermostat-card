@@ -3,6 +3,8 @@
   "Title": "Tiêu đề",
   "More thermostats in this room": "Các bộ điều nhiệt khác trong phòng này",
   "Battery warning below": "Cảnh báo pin khi dưới",
+  "Room temperature": "Nhiệt độ phòng",
+  "Own room sensor for the history": "Cảm biến riêng của phòng cho lịch sử",
   "Entity ID prefix": "Phần đầu của ID thực thể",
   "Only if the extra sensors are named differently from the thermostat": "Chỉ khi các cảm biến bổ sung có tên khác với bộ điều nhiệt",
   "Choose entities yourself": "Tự chọn thực thể",
@@ -24,8 +26,12 @@
   "Eco": "Tiết kiệm",
   "Window open – heating paused": "Cửa sổ mở – tạm dừng sưởi",
   "Heating schedule": "Lịch sưởi",
-  "Last 24 hours": "24 giờ qua",
-  "Room temperature": "Nhiệt độ phòng",
+  "Heating": "Đang sưởi",
+  "Loading …": "Đang tải …",
+  "No data in this period": "Không có dữ liệu trong khoảng này",
+  "Enlarge the chart": "Phóng to biểu đồ",
+  "Close": "Đóng",
+  "Tap the curve to read values": "Chạm vào đường cong để đọc giá trị",
   "colder": "lạnh hơn",
   "warmer": "ấm hơn"
 }

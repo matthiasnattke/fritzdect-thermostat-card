@@ -3,6 +3,8 @@
   "Title": "Izenburua",
   "More thermostats in this room": "Gela honetako beste termostatoak",
   "Battery warning below": "Bateria-abisua honen azpitik",
+  "Room temperature": "Gelako tenperatura",
+  "Own room sensor for the history": "Gelako sentsore propioa historiarako",
   "Entity ID prefix": "Entitatearen IDaren hasiera",
   "Only if the extra sensors are named differently from the thermostat": "Sentsore gehigarriek termostatoaren izen bera ez badute bakarrik",
   "Choose entities yourself": "Aukeratu entitateak eskuz",
@@ -24,8 +26,12 @@
   "Eco": "Eko",
   "Window open – heating paused": "Leihoa irekita – berokuntza etenda",
   "Heating schedule": "Berokuntzaren ordutegia",
-  "Last 24 hours": "Azken 24 orduak",
-  "Room temperature": "Gelako tenperatura",
+  "Heating": "Berotzen",
+  "Loading …": "Kargatzen …",
+  "No data in this period": "Ez dago daturik tarte honetan",
+  "Enlarge the chart": "Handitu grafikoa",
+  "Close": "Itxi",
+  "Tap the curve to read values": "Ukitu kurba balioak irakurtzeko",
   "colder": "hotzago",
   "warmer": "beroago"
 }

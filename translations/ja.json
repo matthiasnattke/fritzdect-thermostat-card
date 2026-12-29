@@ -3,6 +3,8 @@
   "Title": "タイトル",
   "More thermostats in this room": "この部屋のほかのサーモスタット",
   "Battery warning below": "電池警告の基準",
+  "Room temperature": "室温",
+  "Own room sensor for the history": "履歴用の部屋専用センサー",
   "Entity ID prefix": "エンティティ ID の先頭部分",
   "Only if the extra sensors are named differently from the thermostat": "追加センサーの名前がサーモスタットと異なる場合のみ",
   "Choose entities yourself": "エンティティを自分で選ぶ",
@@ -24,8 +26,12 @@
   "Eco": "節約",
   "Window open – heating paused": "窓が開いています – 暖房を一時停止中",
   "Heating schedule": "暖房スケジュール",
-  "Last 24 hours": "過去 24 時間",
-  "Room temperature": "室温",
+  "Heating": "暖房中",
+  "Loading …": "読み込み中 …",
+  "No data in this period": "この期間のデータはありません",
+  "Enlarge the chart": "グラフを拡大",
+  "Close": "閉じる",
+  "Tap the curve to read values": "曲線をタップして値を表示",
   "colder": "涼しく",
   "warmer": "暖かく"
 }

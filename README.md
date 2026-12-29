@@ -49,7 +49,8 @@ All common options can be set in the **visual editor**. From Home Assistant 2026
 | `entity` | Climate entity (required) |
 | `title` | Card title (default: friendly name) |
 | `members` | Further climate entities in the same room (temperature, window, battery listed below) |
-| `battery_low` | Battery warning threshold in % (default 15) |
+| `room_temp` | Own temperature sensor in the room: shown as a line of its own in the history and below the dial |
+| `battery_low` | Battery warning threshold in % (default 15, `-1` = no warning) |
 | `prefix` | Entity-ID prefix of the extra sensors (default: object ID of `entity`) |
 | `sensors` | Explicit sensors if your IDs differ: `battery`, `eco`, `comfort`, `next_time`, `next_temp`, `next_preset`, `window`, `summer`, `holiday` |
 
@@ -67,9 +68,18 @@ sensors:
   window: binary_sensor.office_window
 ```
 
+The history shows the last 24 hours or 7 days: room sensor, thermostats, target temperature and, shaded, the times in which it was heating. Enlarge it with ⤢ or by tapping it, then tap or drag on the curve to read values.
+
+```yaml
+type: custom:fritzdect-thermostat-card
+entity: climate.living_room
+members: [climate.living_room_window, climate.living_room_door]
+room_temp: sensor.living_room_temperature
+```
+
 ## Deutsch
 
-FRITZ!DECT-Heizkörperregler als Drehknopf: Raum- und Zieltemperatur, Komfort/Eco/Aus, Fenster offen, Sommer- und Urlaubsmodus, Batterie, nächste Zeitplan-Änderung und 24-Stunden-Verlauf. Funktioniert mit deutschen und englischen Entitätsnamen.
+FRITZ!DECT-Heizkörperregler als Drehknopf: Raum- und Zieltemperatur, Komfort/Eco/Aus, Fenster offen, Sommer- und Urlaubsmodus, Batterie, nächste Zeitplan-Änderung und Verlauf über 24 Stunden oder 7 Tage, auf Wunsch mit eigenem Raumsensor (`room_temp`). Funktioniert mit deutschen und englischen Entitätsnamen.
 
 ## Accessibility and languages
 

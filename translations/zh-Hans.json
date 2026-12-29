@@ -3,6 +3,8 @@
   "Title": "标题",
   "More thermostats in this room": "此房间的其他温控器",
   "Battery warning below": "电量低于此值时警告",
+  "Room temperature": "室温",
+  "Own room sensor for the history": "用于历史记录的房间独立传感器",
   "Entity ID prefix": "实体 ID 前缀",
   "Only if the extra sensors are named differently from the thermostat": "仅当附加传感器的名称与温控器不同时",
   "Choose entities yourself": "自行选择实体",
@@ -24,8 +26,12 @@
   "Eco": "节能",
   "Window open – heating paused": "窗户已打开 – 供暖已暂停",
   "Heating schedule": "供暖时间表",
-  "Last 24 hours": "过去 24 小时",
-  "Room temperature": "室温",
+  "Heating": "加热中",
+  "Loading …": "正在加载 …",
+  "No data in this period": "此时段没有数据",
+  "Enlarge the chart": "放大图表",
+  "Close": "关闭",
+  "Tap the curve to read values": "点按曲线读取数值",
   "colder": "更冷",
   "warmer": "更暖"
 }

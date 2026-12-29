@@ -3,6 +3,8 @@
   "Title": "തലക്കെട്ട്",
   "More thermostats in this room": "ഈ മുറിയിലെ മറ്റ് തെർമോസ്റ്റാറ്റുകൾ",
   "Battery warning below": "ഇതിൽ താഴെ ബാറ്ററി മുന്നറിയിപ്പ്",
+  "Room temperature": "മുറിയിലെ താപനില",
+  "Own room sensor for the history": "ചരിത്രത്തിനായി മുറിയുടെ സ്വന്തം സെൻസർ",
   "Entity ID prefix": "എന്റിറ്റി ID-യുടെ തുടക്കം",
   "Only if the extra sensors are named differently from the thermostat": "അധിക സെൻസറുകളുടെ പേര് തെർമോസ്റ്റാറ്റിൽ നിന്ന് വ്യത്യസ്തമാണെങ്കിൽ മാത്രം",
   "Choose entities yourself": "എന്റിറ്റികൾ സ്വയം തിരഞ്ഞെടുക്കുക",
@@ -24,8 +26,12 @@
   "Eco": "ലാഭം",
   "Window open – heating paused": "ജനൽ തുറന്നിരിക്കുന്നു – ചൂടാക്കൽ നിർത്തി",
   "Heating schedule": "ചൂടാക്കൽ സമയക്രമം",
-  "Last 24 hours": "കഴിഞ്ഞ 24 മണിക്കൂർ",
-  "Room temperature": "മുറിയിലെ താപനില",
+  "Heating": "ചൂടാക്കുന്നു",
+  "Loading …": "ലോഡ് ചെയ്യുന്നു …",
+  "No data in this period": "ഈ കാലയളവിൽ വിവരമില്ല",
+  "Enlarge the chart": "ചാർട്ട് വലുതാക്കുക",
+  "Close": "അടയ്ക്കുക",
+  "Tap the curve to read values": "മൂല്യങ്ങൾ വായിക്കാൻ വക്രത്തിൽ ടാപ്പ് ചെയ്യുക",
   "colder": "തണുപ്പ് കൂട്ടുക",
   "warmer": "ചൂട് കൂട്ടുക"
 }

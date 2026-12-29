@@ -3,6 +3,8 @@
   "Title": "శీర్షిక",
   "More thermostats in this room": "ఈ గదిలోని ఇతర థర్మోస్టాట్‌లు",
   "Battery warning below": "దీనికంటే తక్కువైతే బ్యాటరీ హెచ్చరిక",
+  "Room temperature": "గది ఉష్ణోగ్రత",
+  "Own room sensor for the history": "చరిత్ర కోసం గది సొంత సెన్సార్",
   "Entity ID prefix": "ఎంటిటీ ID ప్రారంభం",
   "Only if the extra sensors are named differently from the thermostat": "అదనపు సెన్సార్ల పేరు థర్మోస్టాట్ కంటే వేరుగా ఉంటేనే",
   "Choose entities yourself": "ఎంటిటీలను మీరే ఎంచుకోండి",
@@ -24,8 +26,12 @@
   "Eco": "పొదుపు",
   "Window open – heating paused": "కిటికీ తెరిచి ఉంది – హీటింగ్ ఆపబడింది",
   "Heating schedule": "హీటింగ్ షెడ్యూల్",
-  "Last 24 hours": "గత 24 గంటలు",
-  "Room temperature": "గది ఉష్ణోగ్రత",
+  "Heating": "వేడి చేస్తోంది",
+  "Loading …": "లోడ్ అవుతోంది …",
+  "No data in this period": "ఈ కాలానికి డేటా లేదు",
+  "Enlarge the chart": "చార్ట్‌ను పెద్దది చేయి",
+  "Close": "మూసివేయి",
+  "Tap the curve to read values": "విలువలు చదవడానికి వక్రరేఖను నొక్కండి",
   "colder": "చల్లగా",
   "warmer": "వెచ్చగా"
 }

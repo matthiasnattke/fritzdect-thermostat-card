@@ -3,6 +3,8 @@
   "Title": "제목",
   "More thermostats in this room": "이 방의 다른 온도 조절기",
   "Battery warning below": "배터리 경고 기준",
+  "Room temperature": "실내 온도",
+  "Own room sensor for the history": "기록용 방 전용 센서",
   "Entity ID prefix": "엔티티 ID 앞부분",
   "Only if the extra sensors are named differently from the thermostat": "추가 센서의 이름이 온도 조절기와 다를 때만",
   "Choose entities yourself": "엔티티 직접 선택",
@@ -24,8 +26,12 @@
   "Eco": "절약",
   "Window open – heating paused": "창문 열림 – 난방 일시 중지",
   "Heating schedule": "난방 일정",
-  "Last 24 hours": "지난 24시간",
-  "Room temperature": "실내 온도",
+  "Heating": "난방 중",
+  "Loading …": "불러오는 중 …",
+  "No data in this period": "이 기간의 데이터가 없습니다",
+  "Enlarge the chart": "차트 확대",
+  "Close": "닫기",
+  "Tap the curve to read values": "곡선을 눌러 값 읽기",
   "colder": "더 차갑게",
   "warmer": "더 따뜻하게"
 }

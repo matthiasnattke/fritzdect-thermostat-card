@@ -3,6 +3,8 @@
   "Title": "Titlu",
   "More thermostats in this room": "Mai multe termostate în această cameră",
   "Battery warning below": "Avertizare baterie sub",
+  "Room temperature": "Temperatura camerei",
+  "Own room sensor for the history": "Senzor propriu al camerei pentru istoric",
   "Entity ID prefix": "Începutul ID-ului entității",
   "Only if the extra sensors are named differently from the thermostat": "Doar dacă senzorii suplimentari au alt nume decât termostatul",
   "Choose entities yourself": "Alege entitățile manual",
@@ -24,8 +26,12 @@
   "Eco": "Eco",
   "Window open – heating paused": "Fereastră deschisă – încălzire în pauză",
   "Heating schedule": "Program de încălzire",
-  "Last 24 hours": "Ultimele 24 de ore",
-  "Room temperature": "Temperatura camerei",
+  "Heating": "Încălzește",
+  "Loading …": "Se încarcă …",
+  "No data in this period": "Fără date în această perioadă",
+  "Enlarge the chart": "Mărește graficul",
+  "Close": "Închide",
+  "Tap the curve to read values": "Atinge curba pentru a citi valorile",
   "colder": "mai rece",
   "warmer": "mai cald"
 }

@@ -3,6 +3,8 @@
   "Title": "Pealkiri",
   "More thermostats in this room": "Veel termostaate selles ruumis",
   "Battery warning below": "Aku hoiatus alla",
+  "Room temperature": "Toatemperatuur",
+  "Own room sensor for the history": "Oma ruumiandur ajaloo jaoks",
   "Entity ID prefix": "Olemi ID algus",
   "Only if the extra sensors are named differently from the thermostat": "Ainult siis, kui lisaandurite nimi erineb termostaadi omast",
   "Choose entities yourself": "Vali olemid ise",
@@ -24,8 +26,12 @@
   "Eco": "Sääst",
   "Window open – heating paused": "Aken avatud – küte on peatatud",
   "Heating schedule": "Küttegraafik",
-  "Last 24 hours": "Viimased 24 tundi",
-  "Room temperature": "Toatemperatuur",
+  "Heating": "Kütab",
+  "Loading …": "Laadimine …",
+  "No data in this period": "Selle ajavahemiku andmed puuduvad",
+  "Enlarge the chart": "Suurenda graafikut",
+  "Close": "Sulge",
+  "Tap the curve to read values": "Väärtuste lugemiseks puuduta kõverat",
   "colder": "külmem",
   "warmer": "soojem"
 }

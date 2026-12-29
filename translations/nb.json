@@ -3,6 +3,8 @@
   "Title": "Tittel",
   "More thermostats in this room": "Flere termostater i dette rommet",
   "Battery warning below": "Batterivarsel under",
+  "Room temperature": "Romtemperatur",
+  "Own room sensor for the history": "Egen romsensor for historikken",
   "Entity ID prefix": "Begynnelsen på entitets-ID-en",
   "Only if the extra sensors are named differently from the thermostat": "Bare hvis de ekstra sensorene heter noe annet enn termostaten",
   "Choose entities yourself": "Velg entiteter selv",
@@ -24,8 +26,12 @@
   "Eco": "Øko",
   "Window open – heating paused": "Vindu åpent – varmen er satt på pause",
   "Heating schedule": "Varmeplan",
-  "Last 24 hours": "Siste 24 timer",
-  "Room temperature": "Romtemperatur",
+  "Heating": "Varmer",
+  "Loading …": "Laster …",
+  "No data in this period": "Ingen data i denne perioden",
+  "Enlarge the chart": "Forstørr diagrammet",
+  "Close": "Lukk",
+  "Tap the curve to read values": "Trykk på kurven for å lese av verdier",
   "colder": "kaldere",
   "warmer": "varmere"
 }

@@ -3,6 +3,8 @@
   "Title": "Τίτλος",
   "More thermostats in this room": "Περισσότεροι θερμοστάτες σε αυτό το δωμάτιο",
   "Battery warning below": "Προειδοποίηση μπαταρίας κάτω από",
+  "Room temperature": "Θερμοκρασία δωματίου",
+  "Own room sensor for the history": "Ξεχωριστός αισθητήρας δωματίου για το ιστορικό",
   "Entity ID prefix": "Αρχή του αναγνωριστικού οντότητας",
   "Only if the extra sensors are named differently from the thermostat": "Μόνο αν οι πρόσθετοι αισθητήρες έχουν διαφορετικό όνομα από τον θερμοστάτη",
   "Choose entities yourself": "Επιλογή οντοτήτων χειροκίνητα",
@@ -24,8 +26,12 @@
   "Eco": "Οικονομία",
   "Window open – heating paused": "Ανοιχτό παράθυρο – η θέρμανση σε παύση",
   "Heating schedule": "Πρόγραμμα θέρμανσης",
-  "Last 24 hours": "Τελευταίες 24 ώρες",
-  "Room temperature": "Θερμοκρασία δωματίου",
+  "Heating": "Θέρμανση",
+  "Loading …": "Φόρτωση …",
+  "No data in this period": "Χωρίς δεδομένα σε αυτή την περίοδο",
+  "Enlarge the chart": "Μεγέθυνση του γραφήματος",
+  "Close": "Κλείσιμο",
+  "Tap the curve to read values": "Πατήστε την καμπύλη για να διαβάσετε τιμές",
   "colder": "πιο κρύα",
   "warmer": "πιο ζεστά"
 }

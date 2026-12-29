@@ -3,6 +3,8 @@
   "Title": "Titel",
   "More thermostats in this room": "Meer termostate in hierdie kamer",
   "Battery warning below": "Batterywaarskuwing onder",
+  "Room temperature": "Kamertemperatuur",
+  "Own room sensor for the history": "Eie kamersensor vir die verloop",
   "Entity ID prefix": "Begin van die entiteit-ID",
   "Only if the extra sensors are named differently from the thermostat": "Slegs as die ekstra sensors 'n ander naam as die termostaat het",
   "Choose entities yourself": "Kies entiteite self",
@@ -24,8 +26,12 @@
   "Eco": "Eko",
   "Window open – heating paused": "Venster oop – verhitting onderbreek",
   "Heating schedule": "Verhittingskedule",
-  "Last 24 hours": "Laaste 24 uur",
-  "Room temperature": "Kamertemperatuur",
+  "Heating": "Verhit",
+  "Loading …": "Laai tans …",
+  "No data in this period": "Geen data in hierdie tydperk nie",
+  "Enlarge the chart": "Vergroot die grafiek",
+  "Close": "Maak toe",
+  "Tap the curve to read values": "Tik op die kromme om waardes te lees",
   "colder": "kouer",
   "warmer": "warmer"
 }

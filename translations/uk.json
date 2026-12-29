@@ -3,6 +3,8 @@
   "Title": "Заголовок",
   "More thermostats in this room": "Інші термостати в цій кімнаті",
   "Battery warning below": "Попередження про батарею нижче",
+  "Room temperature": "Температура в кімнаті",
+  "Own room sensor for the history": "Окремий датчик у кімнаті для історії",
   "Entity ID prefix": "Початок ID сутності",
   "Only if the extra sensors are named differently from the thermostat": "Лише якщо додаткові датчики називаються інакше, ніж термостат",
   "Choose entities yourself": "Вибрати сутності вручну",
@@ -24,8 +26,12 @@
   "Eco": "Еко",
   "Window open – heating paused": "Вікно відчинене – опалення призупинено",
   "Heating schedule": "Графік опалення",
-  "Last 24 hours": "Останні 24 години",
-  "Room temperature": "Температура в кімнаті",
+  "Heating": "Нагрівання",
+  "Loading …": "Завантаження …",
+  "No data in this period": "Немає даних за цей період",
+  "Enlarge the chart": "Збільшити графік",
+  "Close": "Закрити",
+  "Tap the curve to read values": "Торкніться кривої, щоб побачити значення",
   "colder": "холодніше",
   "warmer": "тепліше"
 }

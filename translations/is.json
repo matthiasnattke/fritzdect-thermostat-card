@@ -3,6 +3,8 @@
   "Title": "Titill",
   "More thermostats in this room": "Fleiri hitastillar í þessu herbergi",
   "Battery warning below": "Rafhlöðuviðvörun undir",
+  "Room temperature": "Herbergishiti",
+  "Own room sensor for the history": "Eigin herbergisskynjari fyrir ferilinn",
   "Entity ID prefix": "Upphaf auðkennis einingar",
   "Only if the extra sensors are named differently from the thermostat": "Aðeins ef aukaskynjararnir heita annað en hitastillirinn",
   "Choose entities yourself": "Velja einingar handvirkt",
@@ -24,8 +26,12 @@
   "Eco": "Sparnaður",
   "Window open – heating paused": "Gluggi opinn – hitun í bið",
   "Heating schedule": "Hitunaráætlun",
-  "Last 24 hours": "Síðustu 24 klukkustundir",
-  "Room temperature": "Herbergishiti",
+  "Heating": "Hitar",
+  "Loading …": "Hleð …",
+  "No data in this period": "Engin gögn á þessu tímabili",
+  "Enlarge the chart": "Stækka línuritið",
+  "Close": "Loka",
+  "Tap the curve to read values": "Ýttu á ferilinn til að lesa gildi",
   "colder": "kaldara",
   "warmer": "hlýrra"
 }

@@ -3,6 +3,8 @@
   "Title": "Başlık",
   "More thermostats in this room": "Bu odadaki diğer termostatlar",
   "Battery warning below": "Şunun altında pil uyarısı",
+  "Room temperature": "Oda sıcaklığı",
+  "Own room sensor for the history": "Geçmiş için odanın kendi sensörü",
   "Entity ID prefix": "Varlık kimliğinin başı",
   "Only if the extra sensors are named differently from the thermostat": "Yalnızca ek sensörlerin adı termostattan farklıysa",
   "Choose entities yourself": "Varlıkları kendiniz seçin",
@@ -24,8 +26,12 @@
   "Eco": "Tasarruf",
   "Window open – heating paused": "Pencere açık – ısıtma duraklatıldı",
   "Heating schedule": "Isıtma programı",
-  "Last 24 hours": "Son 24 saat",
-  "Room temperature": "Oda sıcaklığı",
+  "Heating": "Isıtıyor",
+  "Loading …": "Yükleniyor …",
+  "No data in this period": "Bu dönemde veri yok",
+  "Enlarge the chart": "Grafiği büyüt",
+  "Close": "Kapat",
+  "Tap the curve to read values": "Değerleri okumak için eğriye dokunun",
   "colder": "daha soğuk",
   "warmer": "daha sıcak"
 }

@@ -3,6 +3,8 @@
   "Title": "தலைப்பு",
   "More thermostats in this room": "இந்த அறையின் பிற சீராக்கிகள்",
   "Battery warning below": "இதற்குக் கீழ் பேட்டரி எச்சரிக்கை",
+  "Room temperature": "அறை வெப்பநிலை",
+  "Own room sensor for the history": "வரலாற்றுக்கான அறையின் தனி உணரி",
   "Entity ID prefix": "உருப்படி ID-இன் தொடக்கம்",
   "Only if the extra sensors are named differently from the thermostat": "கூடுதல் உணரிகளின் பெயர் சீராக்கியிலிருந்து வேறுபட்டால் மட்டும்",
   "Choose entities yourself": "உருப்படிகளை நீங்களே தேர்ந்தெடுக்கவும்",
@@ -24,8 +26,12 @@
   "Eco": "சிக்கனம்",
   "Window open – heating paused": "ஜன்னல் திறந்துள்ளது – சூடாக்கல் நிறுத்தம்",
   "Heating schedule": "சூடாக்கல் அட்டவணை",
-  "Last 24 hours": "கடந்த 24 மணி நேரம்",
-  "Room temperature": "அறை வெப்பநிலை",
+  "Heating": "சூடாக்குகிறது",
+  "Loading …": "ஏற்றுகிறது …",
+  "No data in this period": "இந்தக் காலத்திற்குத் தரவு இல்லை",
+  "Enlarge the chart": "வரைபடத்தைப் பெரிதாக்கு",
+  "Close": "மூடு",
+  "Tap the curve to read values": "மதிப்புகளைப் படிக்க வளைவைத் தட்டவும்",
   "colder": "குளிராக",
   "warmer": "சூடாக"
 }

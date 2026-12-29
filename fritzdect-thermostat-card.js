@@ -1,7 +1,7 @@
 /* FRITZ!DECT Thermostat Card – radiator thermostat as a dial with target temperature, window/summer/holiday state,
    schedule, battery and 24-hour history. Works with any climate entity; the extra sensors come from the AVM FRITZ!SmartHome integration.
    MIT License – see LICENSE */
-const FTC_VERSION = '1.2.0';
+const FTC_VERSION = '1.2.1';
 // English and German are built in. All other languages of Home Assistant are in fritzdect-thermostat-card-lang.js (made from translations/*.json) and are loaded when needed.
 const FTC_ALIAS = { 'es-419': 'es', gsw: 'de', nn: 'nb', no: 'nb' };
 const FTC_CODES = ['af', 'ar', 'bg', 'bn', 'bs', 'ca', 'cs', 'cy', 'da', 'el', 'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fr', 'fy', 'ga', 'gl', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'ka', 'ko', 'lb', 'lt', 'lv', 'mk', 'ml', 'ms', 'nb', 'nl', 'pl', 'pt', 'pt-BR', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sr-Latn', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh-Hans', 'zh-Hant'];
@@ -21,8 +21,8 @@ const FTC_LANG = (h) => {
   return 'en';
 };
 const FTC_I18N = {
-  en: { notFound: (e) => `Thermostat ${e} not found`, unavailable: 'unavailable', window: 'Window open', off: 'off', heating: (t) => `heating to ${t}°`, target: (t) => `target ${t}°`, comfort: 'Comfort', eco: 'Eco', offBtn: 'Off', winChip: '🪟 Window open – heating paused', summer: '☀️ Summer mode', holiday: '🧳 Holiday mode', battery: (v) => `🔋 Battery ${v} %`, next: (d, p, t) => `From ${d}: ${p}${t}`, schedule: 'schedule', windowShort: 'Window', room: 'Room temperature', goal: 'Target', thermo: 'Thermostat', heat: 'Heating', loading: 'Loading …', noData: 'No data in this period', big: 'Enlarge the chart', small: 'Close', tap: 'Tap the curve to read values', colder: 'colder', warmer: 'warmer', clock: '' },
-  de: { notFound: (e) => `Thermostat ${e} nicht gefunden`, unavailable: 'nicht erreichbar', window: 'Fenster offen', off: 'aus', heating: (t) => `heizt auf ${t}°`, target: (t) => `Ziel ${t}°`, comfort: 'Komfort', eco: 'Eco', offBtn: 'Aus', winChip: '🪟 Fenster offen – Heizung pausiert', summer: '☀️ Sommermodus', holiday: '🧳 Urlaubsmodus', battery: (v) => `🔋 Batterie ${v} %`, next: (d, p, t) => `Ab ${d}: ${p}${t}`, schedule: 'Zeitplan', windowShort: 'Fenster', room: 'Raumtemperatur', goal: 'Ziel', thermo: 'Heizkörper', heat: 'heizt', loading: 'Verlauf wird geladen …', noData: 'Keine Daten in diesem Zeitraum', big: 'Verlauf vergrößern', small: 'Verkleinern', tap: 'Zum Ablesen auf die Kurve tippen', colder: 'kälter', warmer: 'wärmer', clock: ' Uhr' },
+  en: { notFound: (e) => `Thermostat ${e} not found`, unavailable: 'unavailable', window: 'Window open', off: 'off', heating: (t) => `heating to ${t}°`, target: (t) => `target ${t}°`, comfort: 'Comfort', eco: 'Eco', offBtn: 'Off', winChip: '🪟 Window open – heating paused', summer: '☀️ Summer mode', holiday: '🧳 Holiday mode', battery: (v) => `🔋 Battery ${v} %`, next: (d, p, t) => `From ${d}: ${p}${t}`, schedule: 'schedule', windowShort: 'Window', room: 'Room temperature', roomShort: 'Room', goal: 'Target', thermo: 'Thermostat', heat: 'Heating', loading: 'Loading …', noData: 'No data in this period', big: 'Enlarge the chart', small: 'Close', tap: 'Tap the curve to read values', colder: 'colder', warmer: 'warmer', clock: '' },
+  de: { notFound: (e) => `Thermostat ${e} nicht gefunden`, unavailable: 'nicht erreichbar', window: 'Fenster offen', off: 'aus', heating: (t) => `heizt auf ${t}°`, target: (t) => `Ziel ${t}°`, comfort: 'Komfort', eco: 'Eco', offBtn: 'Aus', winChip: '🪟 Fenster offen – Heizung pausiert', summer: '☀️ Sommermodus', holiday: '🧳 Urlaubsmodus', battery: (v) => `🔋 Batterie ${v} %`, next: (d, p, t) => `Ab ${d}: ${p}${t}`, schedule: 'Zeitplan', windowShort: 'Fenster', room: 'Raumtemperatur', roomShort: 'Raum', goal: 'Ziel', thermo: 'Heizkörper', heat: 'heizt', loading: 'Verlauf wird geladen …', noData: 'Keine Daten in diesem Zeitraum', big: 'Verlauf vergrößern', small: 'Verkleinern', tap: 'Zum Ablesen auf die Kurve tippen', colder: 'kälter', warmer: 'wärmer', clock: ' Uhr' },
 };
 // Entity-ID suffixes of the FRITZ!SmartHome sensors in German and English installations; override with `sensors:`.
 const FTC_SUF = {
@@ -150,14 +150,14 @@ class FritzdectThermostatCard extends HTMLElement {
 
   // History as a chart: room sensor, thermostats, target and the times in which it was heating.
   _chart(col) {
-    const Hs = this._hist, c = this._c, h = this._hass, big = this._big, T = FTC_I18N[FTC_LANG(h)], loc = (h.locale && h.locale.language) || h.language || 'en', un = (v, unit) => { try { return new Intl.NumberFormat(loc, { style: 'unit', unit, unitDisplay: 'short' }).format(v); } catch (e) { return v + (unit === 'day' ? ' d' : ' h'); } }, de = (v) => Number(v).toLocaleString(FTC_F.n, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const Hs = this._hist, c = this._c, h = this._hass, big = this._big, T = FTC_I18N[FTC_LANG(h)], loc = (h.locale && h.locale.language) || h.language || 'en', un = (v, unit) => { try { return new Intl.NumberFormat(loc, { style: 'unit', unit, unitDisplay: unit === 'day' ? 'long' : 'short' }).format(v); } catch (e) { return v + (unit === 'day' ? ' d' : ' h'); } }, de = (v) => Number(v).toLocaleString(FTC_F.n, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     const ctl = `<div class="rg">${[['24h', un(24, 'hour')], ['7d', un(7, 'day')]].map(([k, l]) => `<button class="rk${this._rng === k ? ' on' : ''}" data-r="${k}">${l}</button>`).join('')}<button class="rk ex${big ? ' on' : ''}" data-x="1" aria-label="${T.big}" title="${big ? T.small : T.big}">${big ? '✕' : '⤢'}</button></div>`;
     if (!Hs || Hs.rng !== this._rng) return `<div class="cv"><div class="ctl"><div class="lg"></div>${ctl}</div><div class="ld">${T.loading}</div></div>`;
     const now = Date.now(), span = Hs.span, t0 = now - span, W = 300, HH = big ? 200 : 116;
     const climIds = c.members && c.members.length ? c.members : [c.entity];
     const nm = (id) => { const s = h.states[id]; return ((s && s.attributes.friendly_name) || id); };
     const radCols = ['#9aa3ad', '#b48ad8', '#5aa7c8'], ser = [];
-    if (Hs.room && Hs.room.length) ser.push({ name: T.room, col: '#3b82d6', w: 2.4, pts: Hs.room, smooth: true });
+    if (Hs.room && Hs.room.length) ser.push({ name: T.roomShort, col: '#3b82d6', w: 2.4, pts: Hs.room, smooth: true });
     climIds.forEach((id, i) => { const p = (Hs.cl[id] || []).filter((x) => !isNaN(x.c)).map((x) => ({ t: x.t, v: x.c })); if (p.length) { const main = !ser.length; ser.push({ name: climIds.length > 1 ? nm(id) : T.thermo, col: main ? col : radCols[i % 3], w: main ? 2.2 : 1.4, pts: p }); } });
     let zs = Hs.cl[c.entity] || []; if (!zs.some((x) => !isNaN(x.z))) zs = Hs.cl[climIds[0]] || [];
     const zp = zs.filter((x) => !isNaN(x.z)).map((x) => ({ t: x.t, v: x.z }));
@@ -260,7 +260,7 @@ i.dz{background:repeating-linear-gradient(90deg,var(--secondary-text-color,#888)
 .cur{stroke:var(--primary-text-color,#222);stroke-width:1;opacity:.55;vector-effect:non-scaling-stroke;fill:none}
 .yl span{position:absolute;left:-26px;width:22px;text-align:end;transform:translateY(-50%);font-size:10px;color:var(--secondary-text-color,#888)}
 .xa{direction:ltr;position:relative;height:15px;margin:2px 0 0 26px}.xa span{position:absolute;transform:translateX(-50%);font-size:10px;color:var(--secondary-text-color,#888);white-space:nowrap}.xa span.dy{transform:translateX(3px)}.xa span.en{transform:translateX(-100%)}
-.ro{min-height:18px;font-size:12px;color:var(--secondary-text-color,#666);margin-top:4px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center}.ro b{color:var(--primary-text-color,#222)}
+.ro:empty{display:none}.ro{min-height:18px;font-size:12px;color:var(--secondary-text-color,#666);margin-top:4px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center}.ro b{color:var(--primary-text-color,#222)}
 .ld{font-size:12.5px;color:var(--secondary-text-color,#666);padding:12px 0}
 </style><ha-card><div class="hd"><div class="tt">${esc(c.title || a.friendly_name || '')}</div></div>
 <div class="wrap">${dial}<div class="pm"><button class="rb" data-d="${-step}" aria-label="${T.colder}">−</button><button class="rb" data-d="${step}" aria-label="${T.warmer}">+</button></div></div>

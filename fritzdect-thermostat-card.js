@@ -2,7 +2,24 @@
    schedule, battery and 24-hour history. Works with any climate entity; the extra sensors come from the AVM FRITZ!SmartHome integration.
    MIT License – see LICENSE */
 const FTC_VERSION = '1.1.0';
-const FTC_LANG = (h) => { const l = ((h && ((h.locale && h.locale.language) || h.language)) || 'en').slice(0, 2); return l === 'de' ? 'de' : 'en'; };
+// English and German are built in. All other languages of Home Assistant are in fritzdect-thermostat-card-lang.js (made from translations/*.json) and are loaded when needed.
+const FTC_ALIAS = { 'es-419': 'es', gsw: 'de', nn: 'nb', no: 'nb' };
+const FTC_CODES = ['af', 'ar', 'bg', 'bn', 'bs', 'ca', 'cs', 'cy', 'da', 'el', 'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fr', 'fy', 'ga', 'gl', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'ka', 'ko', 'lb', 'lt', 'lv', 'mk', 'ml', 'ms', 'nb', 'nl', 'pl', 'pt', 'pt-BR', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sr-Latn', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh-Hans', 'zh-Hant'];
+const FTC_CARDS = new Set(), FTC_WAIT = {};
+const FTC_LOAD = (l) => {
+  if (FTC_WAIT[l]) return;
+  FTC_WAIT[l] = import(new URL('./fritzdect-thermostat-card-lang.js?v=' + FTC_VERSION, import.meta.url)).then((m) => {
+    const x = m.load(l); if (!x) return;
+    FTC_FORM[l] = x.FTC_FORM; FTC_I18N[l] = x.FTC_I18N;
+    FTC_CARDS.forEach((ref) => { const c = ref.deref(); if (!c) { FTC_CARDS.delete(ref); return; } const h = c._hass || c._h; if (h) { c._sig = null; c.hass = h; } });
+  }).catch((e) => console.warn('fritzdect-thermostat-card: language file not loaded, texts stay in English', e));
+};
+const FTC_LANG = (h) => {
+  const w = String((h && ((h.locale && h.locale.language) || h.language)) || 'en'), l = FTC_ALIAS[w] || (FTC_CODES.includes(w) ? w : w.split('-')[0]);
+  if (FTC_I18N[l]) return l;
+  if (FTC_CODES.includes(l)) FTC_LOAD(l);
+  return 'en';
+};
 const FTC_I18N = {
   en: { notFound: (e) => `Thermostat ${e} not found`, unavailable: 'unavailable', window: 'Window open', off: 'off', heating: (t) => `heating to ${t}°`, target: (t) => `target ${t}°`, comfort: 'Comfort', eco: 'Eco', offBtn: 'Off', winChip: '🪟 Window open – heating paused', summer: '☀️ Summer mode', holiday: '🧳 Holiday mode', battery: (v) => `🔋 Battery ${v} %`, next: (d, p, t) => `From ${d}: ${p}${t}`, schedule: 'schedule', windowShort: 'Window', h24: (lo, hi, u) => `last 24 h · ${lo}–${hi} ${u}`, legend: '— room &nbsp;┄ target', colder: 'colder', warmer: 'warmer', clock: '' },
   de: { notFound: (e) => `Thermostat ${e} nicht gefunden`, unavailable: 'nicht erreichbar', window: 'Fenster offen', off: 'aus', heating: (t) => `heizt auf ${t}°`, target: (t) => `Ziel ${t}°`, comfort: 'Komfort', eco: 'Eco', offBtn: 'Aus', winChip: '🪟 Fenster offen – Heizung pausiert', summer: '☀️ Sommermodus', holiday: '🧳 Urlaubsmodus', battery: (v) => `🔋 Batterie ${v} %`, next: (d, p, t) => `Ab ${d}: ${p}${t}`, schedule: 'Zeitplan', windowShort: 'Fenster', h24: (lo, hi, u) => `vor 24 Std · ${lo}–${hi} ${u}`, legend: '— Raum &nbsp;┄ Ziel', colder: 'kälter', warmer: 'wärmer', clock: ' Uhr' },
@@ -36,15 +53,24 @@ const FTC_SYNC = (h) => {
 };
 // Accessibility: keyboard operation, names for screen readers, visible focus, no motion when the system asks for it.
 const FTC_A11Y = (card, o) => {
+  if (!card._i18n) { card._i18n = true; FTC_CARDS.add(new WeakRef(card)); }
   const root = card.shadowRoot; if (!root || root._a11y) return; root._a11y = true;
-  try { const s = new CSSStyleSheet(); s.replaceSync('@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}:is(button,a,input,select,[tabindex]):focus-visible{outline:2px solid var(--primary-color,#03a9f4);outline-offset:-2px}'); root.adoptedStyleSheets = [...root.adoptedStyleSheets, s]; } catch (e) { /* old browser */ }
+  try { const s = new CSSStyleSheet(); s.replaceSync('@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}svg{direction:ltr}:is(button,a,input,select,[tabindex]):focus-visible{outline:2px solid var(--primary-color,#03a9f4);outline-offset:-2px}'); root.adoptedStyleSheets = [...root.adoptedStyleSheets, s]; } catch (e) { /* old browser */ }
   const all = (q) => (q ? [...root.querySelectorAll(q)] : []), set = (e, k, v) => { if (v && !e.hasAttribute(k)) e.setAttribute(k, v); }, txt = (e) => (e ? e.textContent.replace(/\s+/g, ' ').trim() : '');
   const foc = () => all('button,a[href],input,select,[tabindex="0"]');
   // Name of a field or group: the label in front of it; for a switch the chosen side.
   const before = (e) => { for (let n = e; n && n !== root; n = n.parentNode) for (let p = n.previousElementSibling; p; p = p.previousElementSibling) if (p.matches(o.label)) return txt(p.querySelector('.on') || p); return ''; };
   const calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
   let last = null;
+  // Right-to-left languages: a number and its unit stay together and in their order.
+  const ltr = () => {
+    if (getComputedStyle(card).direction !== 'rtl') return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), l = []; while (w.nextNode()) l.push(w.currentNode);
+    const unit = '(?:°[CF]?|%|mph|km\\/h|m\\/s|kn|Bft|mm|cm|in|hPa|mbar|inHg|mmHg|kPa|psi|kg|g|AM|PM|min|h|s)(?:\\/h)?(?![A-Za-z])(?:\\s?\\/\\s?3\\s?h)?', num = '\\d(?:[\\d.,:/–]*\\d)?'; const re = new RegExp(`(?<![\\w.,])(?:[-+−]?${num}\\s?${unit}|[-+−]${num})|°[CF]`, 'g');
+    l.forEach((n) => { if (/[\d°]/.test(n.data) && !n.data.includes('\u2066') && !n.parentNode.closest('style,svg,option')) n.data = n.data.replace(re, '\u2066$&\u2069'); });
+  };
   const run = () => {
+    ltr();
     all(o.keys).forEach((e) => { if (!e.matches('button,a')) { set(e, 'tabindex', '0'); set(e, 'role', 'button'); } });
     all(o.toggles).forEach((e) => set(e, 'aria-pressed', String(e.classList.contains('on'))));
     all(o.hide).forEach((e) => set(e, 'aria-hidden', 'true'));
@@ -59,7 +85,7 @@ const FTC_A11Y = (card, o) => {
   root.addEventListener('focusin', (e) => { last = { el: e.target, i: foc().indexOf(e.target) }; });
   root.addEventListener('focusout', (e) => { const el = e.target; setTimeout(() => { if (last && last.el === el && el.isConnected) last = null; }); });
   root.addEventListener('keydown', (e) => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && o.keys && t.matches(o.keys) && !t.matches('button,a')) { e.preventDefault(); t.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true })); } });
-  new MutationObserver(run).observe(root, { childList: true }); run();
+  new MutationObserver(run).observe(root, { childList: true });  new MutationObserver(ltr).observe(root, { childList: true, subtree: true }); run();
 };
 class FritzdectThermostatCard extends HTMLElement {
   static getStubConfig(h) { const c = Object.keys((h && h.states) || {}).filter((i) => i.startsWith('climate.')); return { entity: c.find((i) => ftcIs(h, i)) || c[0] || '' }; }
@@ -164,11 +190,11 @@ ha-card{display:block;padding:14px;overflow:hidden}
 .dl{width:100%;display:block;cursor:pointer}
 .tr{fill:none;stroke:rgba(127,127,127,.22);stroke-width:11;stroke-linecap:round}.tk{stroke:rgba(127,127,127,.45);stroke-width:1.2}
 .big{font-size:40px;font-weight:700;fill:#22262b;font-variant-numeric:tabular-nums}.un{font-size:22px}.sm{font-size:12.5px;font-weight:600}.mm{font-size:10px;fill:var(--secondary-text-color,#888)}
-.pm{position:absolute;left:0;right:0;bottom:2px;display:flex;justify-content:center;gap:44px}
+.pm{direction:ltr;position:absolute;left:0;right:0;bottom:2px;display:flex;justify-content:center;gap:44px}
 button{font:inherit;border:none;cursor:pointer;color:var(--primary-text-color,#222)}
 .rb{width:42px;height:42px;border-radius:50%;font-size:24px;line-height:1;background:rgba(127,127,127,.16)}.rb:active{background:rgba(127,127,127,.35)}
 .prs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}
-.ps{font-size:12.5px;padding:6px 12px;border-radius:99px;background:rgba(127,127,127,.14)}.ps small{margin-left:5px;opacity:.75}.ps.on{background:${col};background:color-mix(in srgb,${col} 70%,#000);color:#fff}
+.ps{font-size:12.5px;padding:6px 12px;border-radius:99px;background:rgba(127,127,127,.14)}.ps small{margin-inline-start:5px;opacity:.75}.ps.on{background:${col};background:color-mix(in srgb,${col} 70%,#000);color:#fff}
 .cps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}.cp{font-size:12.5px;padding:4px 10px;border-radius:99px;font-weight:600}
 .cp.b{background:rgba(61,139,217,.16);color:#1f6fb8;color:color-mix(in srgb,#1f6fb8 50%,var(--primary-text-color,#212121))}.cp.g{background:rgba(127,127,127,.16)}.cp.w{background:rgba(255,179,0,.22);color:#9a6700;color:color-mix(in srgb,#9a6700 50%,var(--primary-text-color,#212121))}
 .nx{text-align:center;font-size:12.5px;color:var(--secondary-text-color,#666);margin-top:8px}
@@ -193,3 +219,4 @@ if (!customElements.get('fritzdect-thermostat-card')) customElements.define('fri
 window.customCards = window.customCards || [];
 if (!window.customCards.some((c) => c.type === 'fritzdect-thermostat-card')) window.customCards.push({ type: 'fritzdect-thermostat-card', name: 'FRITZ!DECT Thermostat Card', description: 'Radiator thermostat as a dial with window, summer and holiday state, schedule and history', getEntitySuggestion: (h, id) => (ftcIs(h, id) ? { config: { type: 'custom:fritzdect-thermostat-card', entity: id } } : null) });
 console.info(`%c FRITZDECT-THERMOSTAT-CARD %c ${FTC_VERSION} `, 'color:#fff;background:#f4731f;font-weight:700', 'color:#f4731f;background:#fff');
+{ const el = document.querySelector('home-assistant'); if (el && el.hass) FTC_LANG(el.hass); }

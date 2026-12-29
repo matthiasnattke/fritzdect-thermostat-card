@@ -17,7 +17,7 @@ A radiator thermostat as a big dial – made for **AVM FRITZ!DECT** thermostats 
 - **Next scheduled change** (“From 18:00: Eco 17.0°”).
 - **24-hour chart** of room and target temperature.
 - Several thermostats in one room via `members`.
-- English and German texts.
+- Texts in **all languages of Home Assistant**, following the user's language.
 
 ## Installation
 
@@ -35,14 +35,14 @@ A radiator thermostat as a big dial – made for **AVM FRITZ!DECT** thermostats 
 
 ### 2. Manual installation
 
-1. Download [`fritzdect-thermostat-card.js`](https://github.com/matthiasnattke/fritzdect-thermostat-card/raw/main/fritzdect-thermostat-card.js).
-2. Copy it to `<config>/www/`.
+1. Download [`fritzdect-thermostat-card.js`](https://github.com/matthiasnattke/fritzdect-thermostat-card/raw/main/fritzdect-thermostat-card.js) and, for languages other than English and German, [`fritzdect-thermostat-card-lang.js`](https://github.com/matthiasnattke/fritzdect-thermostat-card/raw/main/fritzdect-thermostat-card-lang.js).
+2. Copy both to the same folder, `<config>/www/`. Only the first one is added as a resource.
 3. **Settings > Dashboards** → ⋮ → **Resources** → add `/local/fritzdect-thermostat-card.js` as *JavaScript module*.
 4. Reload the browser.
 
 ## Options
 
-All common options can be set in the **visual editor** (English and German). From Home Assistant 2026.6 on, the card is also **suggested** when you add a card *by entity* and pick a thermostat of the FRITZ!SmartHome integration.
+All common options can be set in the **visual editor**. From Home Assistant 2026.6 on, the card is also **suggested** when you add a card *by entity* and pick a thermostat of the FRITZ!SmartHome integration.
 
 | Option | Description |
 |---|---|
@@ -78,7 +78,7 @@ FRITZ!DECT-Heizkörperregler als Drehknopf: Raum- und Zieltemperatur, Komfort/Ec
 - Animations stop when the system asks for reduced motion.
 - Text contrast is checked in the light and dark default theme (WCAG AA).
 - Temperatures use the unit and the step size of the thermostat; numbers and times follow your Home Assistant profile.
-- Texts are available in English and German; other languages fall back to English. Translations are welcome as a pull request.
+- Texts are available in all 65 languages and variants Home Assistant offers. English and German are maintained by the author; the others were translated by an AI (Claude) and still need a native speaker's eye. **Something sounds odd? [Improving a translation](TRANSLATING.md) takes two minutes and no programming.**
 
 ## ☕ Support this project
 

@@ -1,7 +1,7 @@
 /* FRITZ!DECT Thermostat Card – radiator thermostat as a dial with target temperature, window/summer/holiday state,
    schedule, battery and 24-hour history. Works with any climate entity; the extra sensors come from the AVM FRITZ!SmartHome integration.
    MIT License – see LICENSE */
-const FTC_VERSION = '1.0.2';
+const FTC_VERSION = '1.1.0';
 const FTC_LANG = (h) => { const l = ((h && ((h.locale && h.locale.language) || h.language)) || 'en').slice(0, 2); return l === 'de' ? 'de' : 'en'; };
 const FTC_I18N = {
   en: { notFound: (e) => `Thermostat ${e} not found`, unavailable: 'unavailable', window: 'Window open', off: 'off', heating: (t) => `heating to ${t}°`, target: (t) => `target ${t}°`, comfort: 'Comfort', eco: 'Eco', offBtn: 'Off', winChip: '🪟 Window open – heating paused', summer: '☀️ Summer mode', holiday: '🧳 Holiday mode', battery: (v) => `🔋 Battery ${v} %`, next: (d, p, t) => `From ${d}: ${p}${t}`, schedule: 'schedule', windowShort: 'Window', h24: (lo, hi) => `last 24 h · ${lo}–${hi} °C`, legend: '— room &nbsp;┄ target', colder: 'colder', warmer: 'warmer', clock: '' },
@@ -19,8 +19,29 @@ const FTC_SUF = {
   summer: ['binary_sensor', ['sommermodus', 'summer_mode']],
   holiday: ['binary_sensor', ['urlaubsmodus', 'holiday_mode']],
 };
+// Labels of the visual editor follow the language of the Home Assistant user.
+const FTC_UI = (o) => { const el = document.querySelector('home-assistant'); return o[FTC_LANG(el && el.hass)]; };
+const FTC_FORM = {
+  en: { entity: 'Thermostat', title: 'Title', members: 'More thermostats in this room', battery_low: 'Battery warning below', prefix: 'Entity ID prefix', prefix_: 'Only if the extra sensors are named differently from the thermostat', sensors: 'Choose sensors yourself', battery: 'Battery', eco: 'Eco temperature', comfort: 'Comfort temperature', next_time: 'Next change: time', next_temp: 'Next change: temperature', next_preset: 'Next change: preset', window: 'Open window', summer: 'Summer mode', holiday: 'Holiday mode' },
+  de: { entity: 'Thermostat', title: 'Titel', members: 'Weitere Thermostate im Raum', battery_low: 'Batteriewarnung unter', prefix: 'Anfang der Entitäts-ID', prefix_: 'Nur nötig, wenn die Zusatzsensoren anders heißen als das Thermostat', sensors: 'Sensoren selbst wählen', battery: 'Batterie', eco: 'Spartemperatur', comfort: 'Komforttemperatur', next_time: 'Nächste Änderung: Zeit', next_temp: 'Nächste Änderung: Temperatur', next_preset: 'Nächste Änderung: Voreinstellung', window: 'Offenes Fenster', summer: 'Sommermodus', holiday: 'Urlaubsmodus' },
+};
+const ftcIs = (h, id) => { const e = h && h.entities && h.entities[id]; return id.startsWith('climate.') && !!(h && h.states && h.states[id]) && !!e && e.platform === 'fritzbox'; };
 class FritzdectThermostatCard extends HTMLElement {
-  static getStubConfig() { return { entity: '' }; }
+  static getStubConfig(h) { const c = Object.keys((h && h.states) || {}).filter((i) => i.startsWith('climate.')); return { entity: c.find((i) => ftcIs(h, i)) || c[0] || '' }; }
+  static getConfigForm() {
+    const T = FTC_UI(FTC_FORM);
+    return {
+      schema: [
+        { name: 'entity', required: true, selector: { entity: { filter: { domain: 'climate' } } } },
+        { name: 'title', selector: { text: {} } },
+        { name: 'members', selector: { entity: { multiple: true, filter: { domain: 'climate' } } } },
+        { name: 'battery_low', selector: { number: { mode: 'box', min: 1, max: 100, unit_of_measurement: '%' } } },
+        { name: 'prefix', selector: { text: {} } },
+        { name: 'sensors', type: 'expandable', title: T.sensors, schema: Object.keys(FTC_SUF).map((name) => ({ name, selector: { entity: { filter: { domain: FTC_SUF[name][0] } } } })) },
+      ],
+      computeLabel: (s) => T[s.name], computeHelper: (s) => T[s.name + '_'],
+    };
+  }
   setConfig(c) { if (!c || !c.entity) throw new Error('entity (climate) is required'); this._c = c; this._p = c.prefix || c.entity.split('.')[1]; this._pend = null; if (!this.shadowRoot) this.attachShadow({ mode: 'open' }); }
   getCardSize() { return 6; }
   getGridOptions() { return { columns: 12, rows: 'auto', min_columns: 6 }; }
@@ -134,5 +155,5 @@ ${mem ? `<div class="ms">${mem}</div>` : ''}${chart}</ha-card>`;
 }
 if (!customElements.get('fritzdect-thermostat-card')) customElements.define('fritzdect-thermostat-card', FritzdectThermostatCard);
 window.customCards = window.customCards || [];
-if (!window.customCards.some((c) => c.type === 'fritzdect-thermostat-card')) window.customCards.push({ type: 'fritzdect-thermostat-card', name: 'FRITZ!DECT Thermostat Card', description: 'Radiator thermostat as a dial with window, summer and holiday state, schedule and history' });
+if (!window.customCards.some((c) => c.type === 'fritzdect-thermostat-card')) window.customCards.push({ type: 'fritzdect-thermostat-card', name: 'FRITZ!DECT Thermostat Card', description: 'Radiator thermostat as a dial with window, summer and holiday state, schedule and history', getEntitySuggestion: (h, id) => (ftcIs(h, id) ? { config: { type: 'custom:fritzdect-thermostat-card', entity: id } } : null) });
 console.info(`%c FRITZDECT-THERMOSTAT-CARD %c ${FTC_VERSION} `, 'color:#fff;background:#f4731f;font-weight:700', 'color:#f4731f;background:#fff');

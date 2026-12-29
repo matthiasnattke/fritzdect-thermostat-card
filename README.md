@@ -42,6 +42,8 @@ A radiator thermostat as a big dial – made for **AVM FRITZ!DECT** thermostats 
 
 ## Options
 
+All common options can be set in the **visual editor** (English and German). From Home Assistant 2026.6 on, the card is also **suggested** when you add a card *by entity* and pick a thermostat of the FRITZ!SmartHome integration.
+
 | Option | Description |
 |---|---|
 | `entity` | Climate entity (required) |

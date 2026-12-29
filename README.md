@@ -71,6 +71,15 @@ sensors:
 
 FRITZ!DECT-Heizkörperregler als Drehknopf: Raum- und Zieltemperatur, Komfort/Eco/Aus, Fenster offen, Sommer- und Urlaubsmodus, Batterie, nächste Zeitplan-Änderung und 24-Stunden-Verlauf. Funktioniert mit deutschen und englischen Entitätsnamen.
 
+## Accessibility and languages
+
+- Everything that can be tapped also works with the keyboard (Tab, Enter, Space) and shows a visible focus.
+- Drawings and fields have names for screen readers.
+- Animations stop when the system asks for reduced motion.
+- Text contrast is checked in the light and dark default theme (WCAG AA).
+- Temperatures use the unit and the step size of the thermostat; numbers and times follow your Home Assistant profile.
+- Texts are available in English and German; other languages fall back to English. Translations are welcome as a pull request.
+
 ## ☕ Support this project
 
 I build these cards in my free time. If one of them makes your dashboard nicer, you are welcome to buy me a coffee – completely voluntary, and thank you!

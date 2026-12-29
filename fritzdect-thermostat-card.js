@@ -4,8 +4,8 @@
 const FTC_VERSION = '1.1.0';
 const FTC_LANG = (h) => { const l = ((h && ((h.locale && h.locale.language) || h.language)) || 'en').slice(0, 2); return l === 'de' ? 'de' : 'en'; };
 const FTC_I18N = {
-  en: { notFound: (e) => `Thermostat ${e} not found`, unavailable: 'unavailable', window: 'Window open', off: 'off', heating: (t) => `heating to ${t}°`, target: (t) => `target ${t}°`, comfort: 'Comfort', eco: 'Eco', offBtn: 'Off', winChip: '🪟 Window open – heating paused', summer: '☀️ Summer mode', holiday: '🧳 Holiday mode', battery: (v) => `🔋 Battery ${v} %`, next: (d, p, t) => `From ${d}: ${p}${t}`, schedule: 'schedule', windowShort: 'Window', h24: (lo, hi) => `last 24 h · ${lo}–${hi} °C`, legend: '— room &nbsp;┄ target', colder: 'colder', warmer: 'warmer', clock: '' },
-  de: { notFound: (e) => `Thermostat ${e} nicht gefunden`, unavailable: 'nicht erreichbar', window: 'Fenster offen', off: 'aus', heating: (t) => `heizt auf ${t}°`, target: (t) => `Ziel ${t}°`, comfort: 'Komfort', eco: 'Eco', offBtn: 'Aus', winChip: '🪟 Fenster offen – Heizung pausiert', summer: '☀️ Sommermodus', holiday: '🧳 Urlaubsmodus', battery: (v) => `🔋 Batterie ${v} %`, next: (d, p, t) => `Ab ${d}: ${p}${t}`, schedule: 'Zeitplan', windowShort: 'Fenster', h24: (lo, hi) => `vor 24 Std · ${lo}–${hi} °C`, legend: '— Raum &nbsp;┄ Ziel', colder: 'kälter', warmer: 'wärmer', clock: ' Uhr' },
+  en: { notFound: (e) => `Thermostat ${e} not found`, unavailable: 'unavailable', window: 'Window open', off: 'off', heating: (t) => `heating to ${t}°`, target: (t) => `target ${t}°`, comfort: 'Comfort', eco: 'Eco', offBtn: 'Off', winChip: '🪟 Window open – heating paused', summer: '☀️ Summer mode', holiday: '🧳 Holiday mode', battery: (v) => `🔋 Battery ${v} %`, next: (d, p, t) => `From ${d}: ${p}${t}`, schedule: 'schedule', windowShort: 'Window', h24: (lo, hi, u) => `last 24 h · ${lo}–${hi} ${u}`, legend: '— room &nbsp;┄ target', colder: 'colder', warmer: 'warmer', clock: '' },
+  de: { notFound: (e) => `Thermostat ${e} nicht gefunden`, unavailable: 'nicht erreichbar', window: 'Fenster offen', off: 'aus', heating: (t) => `heizt auf ${t}°`, target: (t) => `Ziel ${t}°`, comfort: 'Komfort', eco: 'Eco', offBtn: 'Aus', winChip: '🪟 Fenster offen – Heizung pausiert', summer: '☀️ Sommermodus', holiday: '🧳 Urlaubsmodus', battery: (v) => `🔋 Batterie ${v} %`, next: (d, p, t) => `Ab ${d}: ${p}${t}`, schedule: 'Zeitplan', windowShort: 'Fenster', h24: (lo, hi, u) => `vor 24 Std · ${lo}–${hi} ${u}`, legend: '— Raum &nbsp;┄ Ziel', colder: 'kälter', warmer: 'wärmer', clock: ' Uhr' },
 };
 // Entity-ID suffixes of the FRITZ!SmartHome sensors in German and English installations; override with `sensors:`.
 const FTC_SUF = {
@@ -26,6 +26,41 @@ const FTC_FORM = {
   de: { entity: 'Thermostat', title: 'Titel', members: 'Weitere Thermostate im Raum', battery_low: 'Batteriewarnung unter', prefix: 'Anfang der Entitäts-ID', prefix_: 'Nur nötig, wenn die Zusatzsensoren anders heißen als das Thermostat', sensors: 'Sensoren selbst wählen', battery: 'Batterie', eco: 'Spartemperatur', comfort: 'Komforttemperatur', next_time: 'Nächste Änderung: Zeit', next_temp: 'Nächste Änderung: Temperatur', next_preset: 'Nächste Änderung: Voreinstellung', window: 'Offenes Fenster', summer: 'Sommermodus', holiday: 'Urlaubsmodus' },
 };
 const ftcIs = (h, id) => { const e = h && h.entities && h.entities[id]; return id.startsWith('climate.') && !!(h && h.states && h.states[id]) && !!e && e.platform === 'fritzbox'; };
+// Numbers and times follow the user's Home Assistant profile (number format, 12/24 hours).
+let FTC_F = { n: 'en', t: {} }, FTC_L = null;
+const FTC_SYNC = (h) => {
+  const l = (h && h.locale) || null; if (!l || l === FTC_L) return; FTC_L = l;
+  const num = { comma_decimal: 'en-US', decimal_comma: 'de', space_comma: 'fr', quote_decimal: 'de-CH', system: undefined }, f = l.number_format in num ? num[l.number_format] : l.language || 'en';
+  let n = f; try { new Intl.NumberFormat(f); } catch (e) { n = 'en'; }
+  FTC_F = { n, t: l.time_format === '12' ? { hour: 'numeric', hour12: true } : l.time_format === '24' ? { hourCycle: 'h23' } : {} };
+};
+// Accessibility: keyboard operation, names for screen readers, visible focus, no motion when the system asks for it.
+const FTC_A11Y = (card, o) => {
+  const root = card.shadowRoot; if (!root || root._a11y) return; root._a11y = true;
+  try { const s = new CSSStyleSheet(); s.replaceSync('@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}:is(button,a,input,select,[tabindex]):focus-visible{outline:2px solid var(--primary-color,#03a9f4);outline-offset:-2px}'); root.adoptedStyleSheets = [...root.adoptedStyleSheets, s]; } catch (e) { /* old browser */ }
+  const all = (q) => (q ? [...root.querySelectorAll(q)] : []), set = (e, k, v) => { if (v && !e.hasAttribute(k)) e.setAttribute(k, v); }, txt = (e) => (e ? e.textContent.replace(/\s+/g, ' ').trim() : '');
+  const foc = () => all('button,a[href],input,select,[tabindex="0"]');
+  // Name of a field or group: the label in front of it; for a switch the chosen side.
+  const before = (e) => { for (let n = e; n && n !== root; n = n.parentNode) for (let p = n.previousElementSibling; p; p = p.previousElementSibling) if (p.matches(o.label)) return txt(p.querySelector('.on') || p); return ''; };
+  const calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let last = null;
+  const run = () => {
+    all(o.keys).forEach((e) => { if (!e.matches('button,a')) { set(e, 'tabindex', '0'); set(e, 'role', 'button'); } });
+    all(o.toggles).forEach((e) => set(e, 'aria-pressed', String(e.classList.contains('on'))));
+    all(o.hide).forEach((e) => set(e, 'aria-hidden', 'true'));
+    all(o.alert).forEach((e) => set(e, 'role', 'alert'));
+    if (o.label) { all('input:not([type=checkbox]),select').forEach((e) => set(e, 'aria-label', before(e))); all(o.groups).forEach((e) => { set(e, 'role', 'group'); set(e, 'aria-label', before(e)); }); }
+    all('svg').forEach((e) => { const n = o.svg ? o.svg(e, txt, card) : ''; if (n) { set(e, 'role', 'img'); set(e, 'aria-label', n); } else if (!e.hasAttribute('role')) set(e, 'aria-hidden', 'true'); });
+    if (o.more) o.more(root, set, card);
+    if (calm) all('animate,animateTransform,animateMotion').forEach((e) => e.remove());
+    // The card is redrawn on updates: give the focus back to the same control.
+    if (last && !last.el.isConnected && !root.activeElement) { const n = foc()[last.i]; if (n && n.tagName === last.el.tagName) setTimeout(() => { if (n.isConnected && !root.activeElement) n.focus({ preventScroll: true }); }); else last = null; }
+  };
+  root.addEventListener('focusin', (e) => { last = { el: e.target, i: foc().indexOf(e.target) }; });
+  root.addEventListener('focusout', (e) => { const el = e.target; setTimeout(() => { if (last && last.el === el && el.isConnected) last = null; }); });
+  root.addEventListener('keydown', (e) => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && o.keys && t.matches(o.keys) && !t.matches('button,a')) { e.preventDefault(); t.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true })); } });
+  new MutationObserver(run).observe(root, { childList: true }); run();
+};
 class FritzdectThermostatCard extends HTMLElement {
   static getStubConfig(h) { const c = Object.keys((h && h.states) || {}).filter((i) => i.startsWith('climate.')); return { entity: c.find((i) => ftcIs(h, i)) || c[0] || '' }; }
   static getConfigForm() {
@@ -42,7 +77,7 @@ class FritzdectThermostatCard extends HTMLElement {
       computeLabel: (s) => T[s.name], computeHelper: (s) => T[s.name + '_'],
     };
   }
-  setConfig(c) { if (!c || !c.entity) throw new Error('entity (climate) is required'); this._c = c; this._p = c.prefix || c.entity.split('.')[1]; this._pend = null; if (!this.shadowRoot) this.attachShadow({ mode: 'open' }); }
+  setConfig(c) { if (!c || !c.entity) throw new Error('entity (climate) is required'); this._c = c; this._p = c.prefix || c.entity.split('.')[1]; this._pend = null; if (!this.shadowRoot) this.attachShadow({ mode: 'open' }); FTC_A11Y(this, { keys: '.mr, .cw, .dl', toggles: '.ps, .rk:not(.ex)', svg: (e, t, c) => (e.classList.contains('dl') ? [t(c.shadowRoot.querySelector('.tt')), t(e.querySelector('.big')), t(e.querySelector('.sm'))].filter(Boolean).join(', ') : '') }); }
   getCardSize() { return 6; }
   getGridOptions() { return { columns: 12, rows: 'auto', min_columns: 6 }; }
   disconnectedCallback() { clearTimeout(this._tm); }
@@ -55,7 +90,7 @@ class FritzdectThermostatCard extends HTMLElement {
   }
   _rel(p) { return Object.keys(FTC_SUF).map((k) => this._R(p, k)).filter(Boolean); }
 
-  set hass(h) {
+  set hass(h) { FTC_SYNC(h);
     this._hass = h;
     const c = this._c, ids = [c.entity].concat(c.members || []);
     const sig = ids.map((i) => { const s = h.states[i]; return s ? s.state + s.attributes.temperature + s.attributes.current_temperature + s.attributes.preset_mode : '-'; }).join('|') + '#' + [this._p].concat((c.members || []).map((m) => m.split('.')[1])).map((p) => this._rel(p).map((s) => s.state).join(',')).join('|') + FTC_LANG(h);
@@ -83,11 +118,12 @@ class FritzdectThermostatCard extends HTMLElement {
     const h = this._hass, c = this._c; if (!h) return;
     const T = FTC_I18N[FTC_LANG(h)], loc = (h.locale && h.locale.language) || h.language || 'en';
     const s = h.states[c.entity], esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
-    const de = (v, d) => (v == null || isNaN(v) ? '–' : Number(v).toLocaleString(loc, { minimumFractionDigits: d == null ? 1 : d, maximumFractionDigits: d == null ? 1 : d }));
+    const de = (v, d) => (v == null || isNaN(v) ? '–' : Number(v).toLocaleString(FTC_F.n, { minimumFractionDigits: d == null ? 1 : d, maximumFractionDigits: d == null ? 1 : d }));
     if (!s) { this.shadowRoot.innerHTML = `<ha-card style="padding:14px">${esc(T.notFound(c.entity))}</ha-card>`; return; }
     const R = (p, k) => this._R(p, k), on = (x) => !!x && x.state === 'on', num = (x) => (x && !isNaN(parseFloat(x.state)) ? parseFloat(x.state) : null);
     const a = s.attributes, P = this._p, rmin = Number(a.min_temp), rmax = Number(a.max_temp), lim = isFinite(rmin) && isFinite(rmax) && rmax > rmin, min = lim ? rmin : 8, max = lim ? rmax : 28, mcur = (c.members || []).map((id) => h.states[id] && h.states[id].attributes.current_temperature).filter((v) => v != null).map(Number), cur = a.current_temperature != null ? Number(a.current_temperature) : mcur.length ? mcur.reduce((x, y) => x + y, 0) / mcur.length : NaN, off = s.state === 'off' || s.state === 'unavailable';
     const tgt = this._pend != null ? this._pend : Number(a.temperature), win = on(R(P, 'window')), summer = on(R(P, 'summer')), holiday = on(R(P, 'holiday'));
+    const step = Number(a.target_temp_step) > 0 ? Number(a.target_temp_step) : 0.5;
     const heating = !off && !win && !summer && !isNaN(tgt) && !isNaN(cur) && tgt > cur + 0.2;
     const col = s.state === 'unavailable' ? '#9aa0a6' : win ? '#3d8bd9' : off ? '#9aa0a6' : heating ? '#f4731f' : '#2aa39a';
     const A0 = 135, SW = 270, pol = (deg, r) => { const k = (deg * Math.PI) / 180; return [100 + r * Math.cos(k), 100 + r * Math.sin(k)]; };
@@ -102,7 +138,7 @@ ${!off && !isNaN(tgt) ? `<path d="${arc(A0, Math.max(A0 + 1, ang(tgt)), 80)}" fi
 <circle cx="100" cy="100" r="64" fill="url(#kn)" stroke="rgba(0,0,0,.10)"/>
 ${cm ? `<circle cx="${cm[0].toFixed(1)}" cy="${cm[1].toFixed(1)}" r="5" fill="#fff" stroke="#333" stroke-width="2"/>` : ''}
 <text x="100" y="${win || off ? 96 : 100}" text-anchor="middle" class="big">${de(cur)}<tspan class="un">°</tspan></text>
-<text x="100" y="121" text-anchor="middle" class="sm" fill="${col}">${s.state === 'unavailable' ? T.unavailable : win ? T.window : off ? T.off : heating ? T.heating(de(tgt)) : T.target(de(tgt))}</text>
+<text x="100" y="121" text-anchor="middle" class="sm" fill="${col}" style="fill:color-mix(in srgb,${col} 65%,#000)">${s.state === 'unavailable' ? T.unavailable : win ? T.window : off ? T.off : heating ? T.heating(de(tgt)) : T.target(de(tgt))}</text>
 <text x="34" y="180" class="mm">${de(min, min % 1 ? 1 : 0)}°</text><text x="166" y="180" text-anchor="end" class="mm">${de(max, max % 1 ? 1 : 0)}°</text>
 </svg>`;
     const kom = num(R(P, 'comfort')), eco = num(R(P, 'eco')), pm = a.preset_mode;
@@ -110,7 +146,7 @@ ${cm ? `<circle cx="${cm[0].toFixed(1)}" cy="${cm[1].toFixed(1)}" r="5" fill="#f
     const bat = num(R(P, 'battery')), nt = R(P, 'next_time'), ntemp = num(R(P, 'next_temp')), npre = R(P, 'next_preset');
     const chips = [win && ['b', T.winChip], summer && ['g', T.summer], holiday && ['g', T.holiday], bat != null && bat <= (c.battery_low || 15) && ['w', T.battery(de(bat, 0))]].filter(Boolean);
     let next = '';
-    if (nt && !isNaN(new Date(nt.state))) { const d = new Date(nt.state), today = d.toDateString() === new Date().toDateString(); next = T.next(`${today ? '' : d.toLocaleDateString(loc, { weekday: 'short' }) + ' '}${d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' })}${T.clock}`, { comfort: T.comfort, eco: T.eco }[npre && npre.state] || T.schedule, ntemp != null ? ' ' + de(ntemp) + '°' : ''); }
+    if (nt && !isNaN(new Date(nt.state))) { const d = new Date(nt.state), today = d.toDateString() === new Date().toDateString(); next = T.next(`${today ? '' : d.toLocaleDateString(loc, { weekday: 'short' }) + ' '}${d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit', ...FTC_F.t })}${T.clock}`, { comfort: T.comfort, eco: T.eco }[npre && npre.state] || T.schedule, ntemp != null ? ' ' + de(ntemp) + '°' : ''); }
     const mem = (c.members || []).map((id) => { const m = h.states[id]; if (!m) return ''; const p = id.split('.')[1], mb = num(R(p, 'battery')), mw = on(R(p, 'window')); return `<div class="mr" data-e="${esc(id)}"><span>🌡️ ${esc(m.attributes.friendly_name || id)}</span><b>${de(Number(m.attributes.current_temperature))}°</b>${mw ? `<i class="b">${T.windowShort}</i>` : ''}${mb != null ? `<i class="${mb <= (c.battery_low || 15) ? 'w' : ''}">🔋 ${de(mb, 0)} %</i>` : ''}</div>`; }).join('');
     let chart = '';
     const pts = this._hist ? this._hist.pts : null;
@@ -119,7 +155,7 @@ ${cm ? `<circle cx="${cm[0].toFixed(1)}" cy="${cm[1].toFixed(1)}" r="5" fill="#f
       const X = (t) => Math.max(0, ((t - t0) / 864e5) * W), Y = (v) => 4 + (1 - (v - lo) / (hi - lo)) * (H - 8);
       let zp = ''; pts.forEach((p, i) => { if (isNaN(p.z)) return; zp += (zp ? ` L${X(p.t).toFixed(1)},${Y(pts[i - 1] && !isNaN(pts[i - 1].z) ? pts[i - 1].z : p.z).toFixed(1)} L` : 'M') + `${X(p.t).toFixed(1)},${Y(p.z).toFixed(1)}`; });
       const last = pts[pts.length - 1];
-      chart = `<div class="cw" data-e="${esc(c.entity)}"><svg viewBox="0 0 ${W} ${H}" class="ch" preserveAspectRatio="none">${zp ? `<path d="${zp} L${W},${Y(isNaN(last.z) ? last.c : last.z).toFixed(1)}" class="zl"/>` : ''}<polyline points="${pts.map((p) => X(p.t).toFixed(1) + ',' + Y(p.c).toFixed(1)).join(' ')} ${W},${Y(last.c).toFixed(1)}" class="cl" stroke="${col}"/></svg><div class="xl"><span>${T.h24(lo, hi)}</span><span>${T.legend}</span></div></div>`;
+      chart = `<div class="cw" data-e="${esc(c.entity)}"><svg viewBox="0 0 ${W} ${H}" class="ch" preserveAspectRatio="none">${zp ? `<path d="${zp} L${W},${Y(isNaN(last.z) ? last.c : last.z).toFixed(1)}" class="zl"/>` : ''}<polyline points="${pts.map((p) => X(p.t).toFixed(1) + ',' + Y(p.c).toFixed(1)).join(' ')} ${W},${Y(last.c).toFixed(1)}" class="cl" stroke="${col}"/></svg><div class="xl"><span>${T.h24(lo, hi, esc((h.config && h.config.unit_system && h.config.unit_system.temperature) || '°C'))}</span><span>${T.legend}</span></div></div>`;
     }
     this.shadowRoot.innerHTML = `<style>
 ha-card{display:block;padding:14px;overflow:hidden}
@@ -132,16 +168,16 @@ ha-card{display:block;padding:14px;overflow:hidden}
 button{font:inherit;border:none;cursor:pointer;color:var(--primary-text-color,#222)}
 .rb{width:42px;height:42px;border-radius:50%;font-size:24px;line-height:1;background:rgba(127,127,127,.16)}.rb:active{background:rgba(127,127,127,.35)}
 .prs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}
-.ps{font-size:12.5px;padding:6px 12px;border-radius:99px;background:rgba(127,127,127,.14)}.ps small{margin-left:5px;opacity:.75}.ps.on{background:${col};color:#fff}
+.ps{font-size:12.5px;padding:6px 12px;border-radius:99px;background:rgba(127,127,127,.14)}.ps small{margin-left:5px;opacity:.75}.ps.on{background:${col};background:color-mix(in srgb,${col} 70%,#000);color:#fff}
 .cps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}.cp{font-size:12.5px;padding:4px 10px;border-radius:99px;font-weight:600}
-.cp.b{background:rgba(61,139,217,.16);color:#1f6fb8}.cp.g{background:rgba(127,127,127,.16)}.cp.w{background:rgba(255,179,0,.22);color:#9a6700}
+.cp.b{background:rgba(61,139,217,.16);color:#1f6fb8;color:color-mix(in srgb,#1f6fb8 50%,var(--primary-text-color,#212121))}.cp.g{background:rgba(127,127,127,.16)}.cp.w{background:rgba(255,179,0,.22);color:#9a6700;color:color-mix(in srgb,#9a6700 50%,var(--primary-text-color,#212121))}
 .nx{text-align:center;font-size:12.5px;color:var(--secondary-text-color,#666);margin-top:8px}
-.mr{display:flex;gap:8px;align-items:center;font-size:13px;padding:6px 0;border-top:1px solid var(--divider-color,#e3e3e3);cursor:pointer}.mr span{flex:1}.mr i{font-style:normal;font-size:11.5px;padding:2px 7px;border-radius:99px;background:rgba(127,127,127,.14)}.mr i.w{background:rgba(255,179,0,.22);color:#9a6700}.mr i.b{background:rgba(61,139,217,.16);color:#1f6fb8}
+.mr{display:flex;gap:8px;align-items:center;font-size:13px;padding:6px 0;border-top:1px solid var(--divider-color,#e3e3e3);cursor:pointer}.mr span{flex:1}.mr i{font-style:normal;font-size:11.5px;padding:2px 7px;border-radius:99px;background:rgba(127,127,127,.14)}.mr i.w{background:rgba(255,179,0,.22);color:#9a6700;color:color-mix(in srgb,#9a6700 50%,var(--primary-text-color,#212121))}.mr i.b{background:rgba(61,139,217,.16);color:#1f6fb8;color:color-mix(in srgb,#1f6fb8 50%,var(--primary-text-color,#212121))}
 .ms{margin-top:10px}
 .cw{margin-top:10px;cursor:pointer}.ch{width:100%;height:62px;display:block}.cl{fill:none;stroke-width:2;vector-effect:non-scaling-stroke}.zl{fill:none;stroke:var(--secondary-text-color,#888);stroke-width:1.2;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
 .xl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--secondary-text-color,#666)}
 </style><ha-card><div class="hd"><div class="tt">${esc(c.title || a.friendly_name || '')}</div></div>
-<div class="wrap">${dial}<div class="pm"><button class="rb" data-d="-0.5" aria-label="${T.colder}">−</button><button class="rb" data-d="0.5" aria-label="${T.warmer}">+</button></div></div>
+<div class="wrap">${dial}<div class="pm"><button class="rb" data-d="${-step}" aria-label="${T.colder}">−</button><button class="rb" data-d="${step}" aria-label="${T.warmer}">+</button></div></div>
 <div class="prs">${pre('comfort', '☀️', T.comfort, kom)}${pre('eco', '🌙', T.eco, eco)}<button class="ps${off ? ' on' : ''}" data-pre="off">⏻ ${T.offBtn}</button></div>
 ${chips.length ? `<div class="cps">${chips.map((x) => `<span class="cp ${x[0]}">${x[1]}</span>`).join('')}</div>` : ''}
 ${next ? `<div class="nx">🕒 ${esc(next)}</div>` : ''}

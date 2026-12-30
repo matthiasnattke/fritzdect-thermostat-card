@@ -1,7 +1,7 @@
 /* FRITZ!DECT Thermostat Card – radiator thermostat as a dial with target temperature, window/summer/holiday state,
    schedule, battery and 24-hour history. Works with any climate entity; the extra sensors come from the AVM FRITZ!SmartHome integration.
    MIT License – see LICENSE */
-const FTC_VERSION = '1.2.1';
+const FTC_VERSION = '1.3.0';
 // English and German are built in. All other languages of Home Assistant are in fritzdect-thermostat-card-lang.js (made from translations/*.json) and are loaded when needed.
 const FTC_ALIAS = { 'es-419': 'es', gsw: 'de', nn: 'nb', no: 'nb' };
 const FTC_CODES = ['af', 'ar', 'bg', 'bn', 'bs', 'ca', 'cs', 'cy', 'da', 'el', 'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fr', 'fy', 'ga', 'gl', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'ka', 'ko', 'lb', 'lt', 'lv', 'mk', 'ml', 'ms', 'nb', 'nl', 'pl', 'pt', 'pt-BR', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sr-Latn', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh-Hans', 'zh-Hant'];
@@ -284,6 +284,6 @@ ${mem ? `<div class="ms">${mem}</div>` : ''}${this._chart(col)}</ha-card>`;
 }
 if (!customElements.get('fritzdect-thermostat-card')) customElements.define('fritzdect-thermostat-card', FritzdectThermostatCard);
 window.customCards = window.customCards || [];
-if (!window.customCards.some((c) => c.type === 'fritzdect-thermostat-card')) window.customCards.push({ type: 'fritzdect-thermostat-card', name: 'FRITZ!DECT Thermostat Card', description: 'Radiator thermostat as a dial with window, summer and holiday state, schedule and history', getEntitySuggestion: (h, id) => (ftcIs(h, id) ? { config: { type: 'custom:fritzdect-thermostat-card', entity: id } } : null) });
+if (!window.customCards.some((c) => c.type === 'fritzdect-thermostat-card')) window.customCards.push({ type: 'fritzdect-thermostat-card', name: 'FRITZ!DECT Thermostat Card', description: 'Radiator thermostat as a dial with window, summer and holiday state, schedule and history', preview: true, documentationURL: 'https://github.com/matthiasnattke/fritzdect-thermostat-card', getEntitySuggestion: (h, id) => (ftcIs(h, id) ? { config: { type: 'custom:fritzdect-thermostat-card', entity: id } } : null) });
 console.info(`%c FRITZDECT-THERMOSTAT-CARD %c ${FTC_VERSION} `, 'color:#fff;background:#f4731f;font-weight:700', 'color:#f4731f;background:#fff');
 { const el = document.querySelector('home-assistant'); if (el && el.hass) FTC_LANG(el.hass); }

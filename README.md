@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/matthiasnattke/fritzdect-thermostat-card/main/images/icon.png" alt="" width="96" height="96">
+</p>
+
 # FRITZ!DECT Thermostat Card
 
 <p align="center">
